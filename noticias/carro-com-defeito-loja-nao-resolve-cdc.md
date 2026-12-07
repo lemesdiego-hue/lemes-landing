@@ -64,7 +64,7 @@ Quando a loja nega o defeito, devolve o carro sem conserto ou se recusa a desfaz
 
 É possível pedir a **rescisão da compra e venda** com restituição do que foi pago, **reembolso de despesas extras** comprovadas (guinchos, reparos emergenciais autorizados, aluguel de carro quando documentado) e, dependendo do transtorno e do tempo sem o veículo essencial, **indenização por dano moral**.
 
-Esse tipo de conflito faz parte da nossa atuação em [Direito Cível](/civel/) e [Direito do Consumidor](/bancario/).
+Esse tipo de conflito faz parte da nossa atuação em [Veículos](/veiculos/), [Direito Cível](/civel/) e [Direito do Consumidor](/bancario/).
 
 ---
 

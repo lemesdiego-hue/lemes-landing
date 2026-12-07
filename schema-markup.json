@@ -1064,5 +1064,92 @@
         ]
       }
     ]
+  },
+  "veiculos": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "@id": "https://lemesadvogados.com/veiculos/#legalservice",
+        "name": "Lemes Sociedade Individual de Advogados",
+        "description": "Carro comprado com defeito, busca e apreensão, gravame mantido após quitação ou comprador que não transferiu? Fale pelo WhatsApp em SP.",
+        "url": "https://lemesadvogados.com/veiculos/",
+        "telephone": "+55-11-99515-5021",
+        "email": "diego@lemesadvogados.com",
+        "priceRange": "$$",
+        "openingHours": "Mo-Fr 09:00-18:00",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Coronel Melo de Oliveira, 557",
+          "addressLocality": "Perdizes, São Paulo",
+          "addressRegion": "SP",
+          "postalCode": "05011-040",
+          "addressCountry": "BR"
+        },
+        "areaServed": "São Paulo, SP",
+        "knowsAbout": [
+          "Direito do Consumidor",
+          "Direito Civil",
+          "Carro com defeito",
+          "Vício oculto em veículo",
+          "Busca e apreensão de veículo",
+          "Baixa de gravame",
+          "Transferência de veículo"
+        ],
+        "logo": "https://lemesadvogados.com/assets/logo-claro.png",
+        "image": "https://lemesadvogados.com/assets/og-lemes-advogados.jpg",
+        "foundingDate": "2016",
+        "founder": {
+          "@type": "Person",
+          "name": "Diego Henrique Lemes",
+          "jobTitle": "Advogado",
+          "identifier": "OAB/SP 255.888",
+          "image": "https://lemesadvogados.com/assets/diego-lemes-advogado-360.webp"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/diego-henrique-lemes-8882b0/",
+          "https://www.instagram.com/lemesadvsp/"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "A loja disse que carro usado só tem garantia de motor e câmbio. Isso vale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. Pelo art. 26, II, do CDC, a garantia legal de 90 dias abrange todo o veículo e não pode ser reduzida por contrato. Em caso de vício oculto, o prazo começa quando o defeito se manifesta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comprei o carro com defeito financiado. Se devolver à loja, continuo pagando o banco?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quando há rescisão judicial da compra por defeito não sanado, o pedido abrange também o desfazimento do financiamento vinculado ao negócio, para evitar que o comprador fique sem o carro e com a dívida."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Na busca e apreensão, qual é o prazo para agir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "São 5 dias corridos a partir da apreensão do veículo para purgar a mora pagando a integralidade do débito, e 15 dias após a juntada do mandado de citação para apresentar defesa (art. 3º do Decreto-Lei 911/69)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vendi meu carro e o comprador não transferiu. Sou responsável pelo IPVA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Em regra, não. A Súmula 585 do STJ estabelece que a responsabilidade solidária do art. 134 do CTB não abrange o IPVA posterior à venda do veículo, desde que haja prova da data da alienação."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

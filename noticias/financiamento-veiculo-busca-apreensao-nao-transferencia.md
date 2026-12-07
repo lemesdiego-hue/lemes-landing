@@ -54,7 +54,7 @@ Para resolver quando o comprador sumiu ou a loja fechou:
 - se não tiver cópia do CRV/ATPV-e assinado, reúna **contrato de compra e venda, recibo, comprovantes de pagamento (Pix/TED) e conversas de WhatsApp** que provem a data exata da entrega do bem;
 - com essas provas, é possível ingressar com **ação de obrigação de fazer (transferência compulsória)** e pedido de tutela de urgência para bloqueio de circulação/transferência judicial e afastamento de multas e débitos posteriores à venda.
 
-Esse tipo de demanda faz parte da nossa atuação em [Direito Cível](/civel/) e [Direito Bancário](/bancario/).
+Esse tipo de demanda faz parte da nossa atuação em [Veículos](/veiculos/), [Direito Cível](/civel/) e [Direito Bancário](/bancario/).
 
 ---
 

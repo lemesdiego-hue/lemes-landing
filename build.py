@@ -44,6 +44,7 @@ PRACTICES = [
     ("trabalhista",   "Trabalhista"),
     ("civel",         "Cível"),
     ("bancario",      "Bancário"),
+    ("veiculos",      "Veículos"),
     ("divorcio",      "Divórcio"),
     ("familia",       "Família"),
     ("inventario",    "Inventário"),
@@ -74,6 +75,7 @@ AREA_ICONS = {
     "trabalhista": "M3 8h18v12H3z M8 8V5h8v3 M3 13h18",
     "civel": "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7",
     "bancario": "M3 6h18v12H3z M3 10h18 M7 14.5h4",
+    "veiculos": "M5 17h14v-5l-2-5H7L5 12v5z M7 17v2 M17 17v2 M7 12h10",
     "divorcio": "M3 14a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M11 14a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
     "familia": "M8 8a3 3 0 1 0 0-.01 M16 9a2.5 2.5 0 1 0 0-.01 M3 20c0-3 2.2-5 5-5s5 2 5 5 M13 20c.3-2.4 1.6-4 3.5-4 2 0 3.5 1.6 3.5 4",
     "inventario": "M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6",
@@ -86,6 +88,7 @@ AREA_LINES = {
     "trabalhista": "Demissão, verbas rescisórias, horas extras, FGTS e assédio.",
     "civel": "Contratos, consumidor, indenizações e cobranças.",
     "bancario": "Golpe do Pix, consignado não contratado, RMC/RCC, negativação e tarifas.",
+    "veiculos": "Defeito após a compra, busca e apreensão, baixa de gravame e não transferência.",
     "divorcio": "No cartório ou judicial, consensual ou litigioso, guarda e partilha.",
     "familia": "Guarda, pensão alimentícia, união estável e partilha.",
     "inventario": "Inventário judicial ou extrajudicial, herança e partilha.",
@@ -109,7 +112,7 @@ HOME = {
             "A <strong>Lemes Sociedade Individual de Advogados</strong> atua em São Paulo com foco em resolver o seu caso de forma clara e próxima. O atendimento é conduzido pelo próprio advogado, <strong>Diego Henrique Lemes (OAB/SP 255.888)</strong>, do primeiro contato ao desfecho, sem intermediários e sem juridiquês.",
             "O escritório fica em <strong>Perdizes, São Paulo</strong>, e atende clientes de toda a cidade e do estado. A primeira conversa é <strong>gratuita</strong> e começa pelo WhatsApp: você explica a situação do seu jeito e recebe uma orientação honesta sobre o que dá para fazer."]},
         {"h2": "Como saber qual é o seu caso", "p": [
-            "Se você foi demitido ou tem horas extras não pagas, comece pelo <a href=\"/trabalhista/\">Direito Trabalhista</a>. Para separação, guarda e partilha, veja <a href=\"/divorcio/\">Divórcio</a> e <a href=\"/familia/\">Família</a>. Após o falecimento de um familiar, o <a href=\"/inventario/\">Inventário</a>. Contratos, consumidor e cobranças ficam no <a href=\"/civel/\">Cível</a>. Golpe do Pix, consignado que você não fez, nome negativado ou processo contra banco no Juizado, no <a href=\"/bancario/\">Direito Bancário</a>; imóveis, no <a href=\"/imobiliario/\">Imobiliário</a>. Aposentadoria e benefícios negados pelo INSS, no <a href=\"/previdenciario/\">Previdenciário</a>. Problemas em voos, no <a href=\"/aereo/\">Direito Aéreo</a>. Para empresas, o <a href=\"/empresarial/\">Empresarial</a>. Na dúvida, é só mandar uma mensagem que eu indico o caminho certo."]},
+            "Se você foi demitido ou tem horas extras não pagas, comece pelo <a href=\"/trabalhista/\">Direito Trabalhista</a>. Para separação, guarda e partilha, veja <a href=\"/divorcio/\">Divórcio</a> e <a href=\"/familia/\">Família</a>. Após o falecimento de um familiar, o <a href=\"/inventario/\">Inventário</a>. Contratos, consumidor e cobranças ficam no <a href=\"/civel/\">Cível</a>. Golpe do Pix, consignado que você não fez, nome negativado ou processo contra banco no Juizado, no <a href=\"/bancario/\">Direito Bancário</a>; problemas com compra, financiamento ou transferência de carro e moto, em <a href=\"/veiculos/\">Veículos</a>; imóveis, no <a href=\"/imobiliario/\">Imobiliário</a>. Aposentadoria e benefícios negados pelo INSS, no <a href=\"/previdenciario/\">Previdenciário</a>. Problemas em voos, no <a href=\"/aereo/\">Direito Aéreo</a>. Para empresas, o <a href=\"/empresarial/\">Empresarial</a>. Na dúvida, é só mandar uma mensagem que eu indico o caminho certo."]},
     ],
     "steps": [
         {"t": "Você conta o que houve", "d": "Uma mensagem no WhatsApp basta. Você explica do seu jeito e eu faço as perguntas certas."},
@@ -118,7 +121,7 @@ HOME = {
     ],
     "faqs": [
         {"q": "A primeira conversa é gratuita?", "a": ["Sim. Você explica a situação pelo WhatsApp e recebe uma orientação inicial, sem compromisso."]},
-        {"q": "Quais áreas o escritório atende?", "a": ["Trabalhista, Cível, Bancário, Divórcio, Família, Inventário, Imobiliário, Previdenciário, Direito Aéreo e Empresarial. Cada área tem uma página própria com direitos, prazos e documentos."]},
+        {"q": "Quais áreas o escritório atende?", "a": ["Trabalhista, Cível, Bancário, Veículos, Divórcio, Família, Inventário, Imobiliário, Previdenciário, Direito Aéreo e Empresarial. Cada área tem uma página própria com direitos, prazos e documentos."]},
         {"q": "Preciso ir ao escritório?", "a": ["Não. Contrato e procuração são assinados pelo celular, e os processos tramitam de forma digital. Se preferir, o escritório fica na Rua Coronel Melo de Oliveira, 557, em Perdizes, São Paulo/SP."]},
         {"q": "Como falo com o advogado?", "a": ["Pelo WhatsApp (11) 99515-5021 ou pelo e-mail diego@lemesadvogados.com. Quem atende é o próprio Diego Henrique Lemes, OAB/SP 255.888."]},
     ],
@@ -1409,6 +1412,12 @@ BANC_ARTIGOS = [
      "Como identificar, cancelar e pedir a devolução do que foi cobrado."),
     ("juizado-sem-advogado-contra-banco-quando-contratar", "Entrei no Juizado sem advogado contra o banco",
      "Fase por fase: quando dá para seguir sozinho e quando vale ter advogado."),
+    ("conta-salario-bloqueada-saldo-retido-maquininha", "Conta-salário bloqueada ou saldo retido na maquininha",
+     "Impenhorabilidade do art. 833 do CPC e como pedir o desbloqueio."),
+    ("credito-do-trabalhador-consignado-holerite-desconto-indevido", "Crédito do Trabalhador e consignado no holerite",
+     "Desconto não autorizado, seguro embutido e regras da Lei 10.820/2003."),
+    ("registrato-scr-banco-central-serasa-quando-cabe-acao", "Registrato (SCR) do Banco Central x Serasa",
+     "Quando cabe ação judicial, Súmula 548 do STJ e quando não cabe."),
 ]
 _ART = {s: f"/noticias/{s}/" for s, _, _ in BANC_ARTIGOS}
 _DOC_ICO = "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7"
@@ -1531,6 +1540,85 @@ PAGES["bancario"] = {
  "contact_h2":"Fale com o escritório sobre o seu caso",
  "about_line":"Atuação em ações de consumidores contra bancos e financeiras, no Juizado Especial Cível e na Justiça comum, com acompanhamento diário dos processos.",
  "page_js": BANC_JS,
+}
+
+# ============================================================================ #
+#  VEÍCULOS (06/12/2026): compra com defeito, financiamento, busca e apreensão,
+#  baixa de gravame, não transferência (art. 134 CTB) e locação por aplicativo.
+# ============================================================================ #
+WHATS_VEIC = _wa("Olá, vim pelo site e preciso de orientação sobre um problema com veículo")
+
+VEIC_ARTIGOS = [
+    ("carro-com-defeito-loja-nao-resolve-cdc", "Carro comprado com defeito e a loja não resolve",
+     "Prazo de 30 dias do art. 18 do CDC, garantia legal de 90 dias e devolução do valor."),
+    ("financiamento-veiculo-busca-apreensao-nao-transferencia", "Financiamento, busca e apreensão e não transferência",
+     "Prazos de 5 e 15 dias do DL 911/69, baixa de gravame e art. 134 do CTB."),
+]
+
+def _veic_artigos():
+    rows = "".join(
+        f'<a class="row" href="/noticias/{s}/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{_DOC_ICO}"/></svg>'
+        f'<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></a>'
+        for s, t, d in VEIC_ARTIGOS)
+    return ('\n <!-- GUIAS DO BLOG -->\n <section class="section wrap" id="guias">\n  <div class="g3">\n'
+            '   <div class="c1 sec-head"><p class="eyebrow">Para ler com calma</p><h2>Guias sobre veículos e financiamento</h2>'
+            '<p>Orientações práticas sobre defeito após a compra, busca e apreensão e transferência.</p></div>\n'
+            f'   <div class="rows c23">{rows}</div>\n  </div>\n </section>\n')
+
+PAGES["veiculos"] = {
+ "slug":"veiculos",
+ "whats": WHATS_VEIC,
+ "title":"Advogado para Problemas com Veículos SP | Lemes",
+ "meta":"Carro comprado com defeito, busca e apreensão, gravame mantido após quitação ou comprador que não transferiu? Fale pelo WhatsApp em SP.",
+ "h1":"Problemas com compra, financiamento ou transferência de <em>veículo?</em>",
+ "hero_sub":"Carro ou moto comprado com defeito sem solução da loja, ação de busca e apreensão, restrição mantida após quitação do financiamento, não transferência no Detran ou multa abusiva de locadora.",
+ "hero_note":"CDC (arts. 18 e 26) · Decreto-Lei 911/69 · Art. 134 do CTB · Atendimento direto com o advogado",
+ "knows":["Direito do Consumidor","Direito Civil","Carro com defeito","Vício oculto em veículo","Busca e apreensão de veículo","Baixa de gravame","Transferência de veículo"],
+ "sit_eyebrow":"Principais demandas",
+ "sit_h2":"Situações com veículos que mais atendemos",
+ "sit_sub":"Da compra em concessionária ou multimarcas à defesa em financiamento e regularização no Detran.",
+ "cards":[
+  {"t":"Veículo com defeito após a compra","d":"Se a loja não resolve o defeito em até 30 dias (art. 18 do CDC), você pode escolher troca, devolução integral do dinheiro ou abatimento.","href":"/noticias/carro-com-defeito-loja-nao-resolve-cdc/"},
+  {"t":"Busca e apreensão de financiamento","d":"Prazos críticos em dias corridos após a apreensão (5 dias para quitação integral e 15 dias para contestação pelo DL 911/69).","href":"/noticias/financiamento-veiculo-busca-apreensao-nao-transferencia/"},
+  {"t":"Gravame mantido após quitação","d":"Financiamento quitado ou acordo cumprido com restrição ainda ativa no Detran ou negativação indevida."},
+  {"t":"Comprador não transferiu o carro","d":"Transferência compulsória judicial, bloqueio de circulação e afastamento de multas (art. 134 CTB) e IPVA posterior (Súmula 585 STJ)."},
+  {"t":"Locação de moto ou carro por app","d":"Análise de multa rescisória abusiva, retenção de caução ou encerramento unilateral em contratos de locação para trabalho."},
+  {"t":"Seguro e sinistro negado","d":"Recusa injustificada de cobertura securitária após colisão, roubo ou furto do veículo segurado."},
+ ],
+ "prose":[
+  {"h2":"Compra de veículo com defeito (art. 18 e art. 26 do CDC)",
+   "p":["Todo veículo adquirido em loja, multimarcas ou concessionária possui garantia legal obrigatória de <strong>90 dias</strong> (art. 26, II, do CDC), que vale para o veículo inteiro e não apenas motor e câmbio. Quando há vício oculto, o prazo conta a partir do momento em que o defeito aparece.",
+        "Se a loja não sanar o problema em até <strong>30 dias</strong> (art. 18, § 1º), o comprador pode exigir a substituição do carro, a restituição imediata do valor pago atualizado ou o abatimento proporcional do preço, inclusive avaliando o contrato de financiamento vinculado."]},
+  {"h2":"Busca e apreensão, gravame e venda sem transferência", "id":"financiamento",
+   "p":["Na ação de busca e apreensão (Decreto-Lei nº 911/1969), o devedor tem <strong>5 dias corridos</strong> da apreensão para pagar a dívida integral e reaver o bem, e <strong>15 dias</strong> da juntada da citação para contestar eventuais irregularidades.",
+        "Já quando o veículo é vendido e o comprador não transfere no Detran, a falta de comunicação de venda gera solidariedade pelas multas de trânsito (art. 134 do CTB), mas <strong>não abrange o IPVA posterior à alienação</strong> (Súmula 585 do STJ). Confira detalhes no <a href=\"/noticias/financiamento-veiculo-busca-apreensao-nao-transferencia/\">guia sobre financiamento e transferência</a>."]},
+  {"h2":"Quais documentos separar", "id":"documentos",
+   "p":["Para analisarmos o seu caso com objetividade na primeira conversa, separe o que já tiver em mãos:"],
+   "ul":["Contrato de compra e venda, nota fiscal, CRV/ATPV-e ou financiamento bancário;",
+         "Print da consulta do veículo no Detran (gravame, restrições, multas e IPVA);",
+         "Ordens de serviço, orçamentos ou laudo mecânico (em caso de defeito);",
+         "Mandado ou número do processo, se já houver ação de busca e apreensão;",
+         "Conversas de WhatsApp, comprovantes de pagamento e protocolos com a loja ou banco."],
+   "cta":("Enviar documentos pelo WhatsApp", WHATS_VEIC, "documentos")},
+ ],
+ "steps_h2":"Como funciona o atendimento",
+ "steps":[
+  {"t":"Você relata o problema","d":"Pelo WhatsApp, conta se é defeito na compra, busca e apreensão, gravame ou transferência pendente."},
+  {"t":"Analisamos contrato e prazos","d":"Conferimos os documentos e explicamos com clareza se cabe acordo, tutela de urgência ou ação judicial."},
+  {"t":"Acompanhamento completo","d":"Com procuração digital pelo celular, conduzimos o processo e avisamos você de cada movimentação."},
+ ],
+ "after_steps": _veic_artigos(),
+ "faq_h2":"Perguntas frequentes sobre problemas com veículos",
+ "faqs":[
+  {"q":"A loja disse que carro usado só tem garantia de motor e câmbio. Isso vale?","a":["Não. Pelo art. 26, II, do CDC, a garantia legal de 90 dias abrange todo o veículo e não pode ser reduzida por contrato. Em caso de vício oculto, o prazo começa quando o defeito se manifesta."]},
+  {"q":"Comprei o carro com defeito financiado. Se devolver à loja, continuo pagando o banco?","a":["Quando há rescisão judicial da compra por defeito não sanado, o pedido abrange também o desfazimento do financiamento vinculado ao negócio, para evitar que o comprador fique sem o carro e com a dívida."]},
+  {"q":"Na busca e apreensão, qual é o prazo para agir?","a":["São 5 dias corridos a partir da apreensão do veículo para purgar a mora pagando a integralidade do débito, e 15 dias após a juntada do mandado de citação para apresentar defesa (art. 3º do Decreto-Lei 911/69)."]},
+  {"q":"Vendi meu carro e o comprador não transferiu. Sou responsável pelo IPVA?","a":["Em regra, não. A Súmula 585 do STJ estabelece que a responsabilidade solidária do art. 134 do CTB não abrange o IPVA posterior à venda do veículo, desde que haja prova da data da alienação."]},
+ ],
+ "band_h2":"Está com problema envolvendo veículo?",
+ "band_sub":"Envie a situação e os documentos que já tiver pelo WhatsApp. Analisamos prazos e alternativas com clareza.",
+ "contact_h2":"Fale com o advogado sobre o seu veículo",
+ "about_line":"Atuação em conflitos de consumo na compra de veículos, financiamento bancário, busca e apreensão, baixa de gravame e regularização no Detran.",
 }
 
 # ============================================================================ #
