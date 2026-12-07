@@ -2,87 +2,117 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lemesadvogados.com/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/trabalhista/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/civel/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/bancario/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/divorcio/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/familia/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/inventario/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/imobiliario/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/aereo/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/previdenciario/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/empresarial/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/privacidade/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/termos/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/noticias/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lemesadvogados.com/noticias/carro-com-defeito-loja-nao-resolve-cdc/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lemesadvogados.com/noticias/conta-salario-bloqueada-saldo-retido-maquininha/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lemesadvogados.com/noticias/credito-do-trabalhador-consignado-holerite-desconto-indevido/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lemesadvogados.com/noticias/financiamento-veiculo-busca-apreensao-nao-transferencia/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lemesadvogados.com/noticias/imovel-alugado-mofo-vazamento-sair-sem-multa-caucao/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://lemesadvogados.com/noticias/cartao-consignado-rmc-rcc-inss-cancelar-devolucao/</loc>

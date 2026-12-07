@@ -51,6 +51,12 @@ function parseMarkdownWithFrontmatter(content) {
       // Remover aspas em volta do valor se houver
       if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
         value = value.slice(1, -1);
+      } else if (value.startsWith('[') && value.endsWith(']')) {
+        try {
+          value = JSON.parse(value);
+        } catch {
+          // Mantém string original se não for JSON válido
+        }
       }
       metadata[key] = value;
     }
@@ -89,13 +95,16 @@ function getHtmlTemplate(title, meta, canonical, bodyContent, constants, opts = 
     `<a href="/${slug}/">${label}</a>`
   ).join('\n');
 
-  // Ajustes de estilo específicos para o blog
+  // Extrai pares Pergunta/Resposta da seção de Perguntas Frequentes para Schema FAQPage
   const extraCss = `
     .prose h1, .prose h2, .prose h3 { margin-top: 2rem; margin-bottom: 1rem; text-transform: none; }
     .prose p { margin-bottom: 1.2rem; font-size: var(--s0); }
     .prose strong { font-weight: 700; color: var(--ink); }
     .prose ul, .prose ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
     .prose li { margin-bottom: 0.5rem; }
+    .prose table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-size: var(--s-1); }
+    .prose th, .prose td { border: 1px solid var(--line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; }
+    .prose th { background: var(--paper2); font-weight: 700; color: var(--ink); }
   `;
 
   return `<!DOCTYPE html>
@@ -242,8 +251,24 @@ async function main() {
       summary,
       image: metadata.image || '',
       seoTitle: metadata.seo_title || '',
+      tags: Array.isArray(metadata.tags) ? metadata.tags : [],
       bodyMarkdown: body
     });
+  }
+
+  function extractFaqFromMarkdown(md) {
+    const idx = md.search(/^##\s+.*Perguntas\s+frequentes/im);
+    if (idx === -1) return [];
+    const sec = md.slice(idx);
+    const items = [];
+    const re = /^\*\*([^*\n]+\?)\*\*\s*\n+([\s\S]*?)(?=\n\*\*[^*\n]+\?\*\*|\n\[\[fecho\]\]|\n---|\n##\s|$)/gm;
+    let m;
+    while ((m = re.exec(sec)) !== null) {
+      const q = m[1].trim();
+      const a = m[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+      if (q && a) items.push({ q, a });
+    }
+    return items;
   }
 
   // Ordenar posts pela data (mais recentes primeiro)
@@ -287,19 +312,49 @@ async function main() {
     const canonical = `${constants.LANDING}/noticias/${post.slug}/`;
     // Título do Google: seo_title do frontmatter (curto, com a busca) ou o título do post
     const tituloSeo = post.seoTitle || post.title;
-    const jsonLd = {
-      '@context': 'https://schema.org',
+    const blogPosting = {
       '@type': 'BlogPosting',
+      '@id': `${canonical}#article`,
       headline: post.title,
       description: cortarMeta(post.summary),
       datePublished: post.date,
       dateModified: post.date,
       inLanguage: 'pt-BR',
+      articleSection: post.category,
+      ...(post.tags.length ? { keywords: post.tags.join(', ') } : {}),
       mainEntityOfPage: canonical,
       image: `${constants.LANDING}${post.image || '/assets/og-lemes-advogados.jpg'}`,
-      author: { '@type': 'Person', '@id': `${constants.LANDING}/#diego`, name: constants.NAP.lawyer, url: `${constants.LANDING}/` },
+      author: {
+        '@type': 'Person',
+        '@id': `${constants.LANDING}/#diego`,
+        name: constants.NAP.lawyer,
+        jobTitle: 'Advogado',
+        identifier: constants.NAP.oab,
+        url: `${constants.LANDING}/`
+      },
       publisher: { '@type': 'LegalService', name: 'Lemes Advogados', url: `${constants.LANDING}/`, logo: `${constants.LANDING}/assets/logo-claro.png` }
     };
+    const breadcrumbList = {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${constants.LANDING}/` },
+        { '@type': 'ListItem', position: 2, name: 'Notícias', item: `${constants.LANDING}/noticias/` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: canonical }
+      ]
+    };
+    const faqItems = extractFaqFromMarkdown(post.bodyMarkdown);
+    const graph = [blogPosting, breadcrumbList];
+    if (faqItems.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a }
+        }))
+      });
+    }
+    const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     const fullPageHtml = getHtmlTemplate(
       (tituloSeo.length + 18 <= 60 ? `${tituloSeo} | Lemes Advogados` : tituloSeo),
       cortarMeta(post.summary),
