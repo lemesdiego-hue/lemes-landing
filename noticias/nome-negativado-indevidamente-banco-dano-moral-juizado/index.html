@@ -265,6 +265,12 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
     .prose table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-size: var(--s-1); }
     .prose th, .prose td { border: 1px solid var(--line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; }
     .prose th { background: var(--paper2); font-weight: 700; color: var(--ink); }
+    .art-cta { background: var(--paper2); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: 1.35rem 1.5rem; margin-block: 2.2rem; display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-start; }
+    .art-cta__kicker { font-family: var(--ui); font-size: var(--s-1); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin: 0; }
+    .art-cta__t { font-family: var(--display); font-size: var(--s1); font-weight: 600; color: var(--ink); line-height: 1.25; margin: 0; }
+    .art-cta__p { color: var(--ink2); font-size: var(--s0); margin: 0 0 0.35rem; max-width: 60ch; }
+    .fab span { display: inline; font-size: .92rem; }
+    @media (max-width: 519px) { .fab { min-height: 3.1rem; padding: 0 1em; } }
   
 </style>
 </head>
@@ -275,7 +281,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
   <a class="brand" href="/" aria-label="Lemes Advogados — início"><img src="/assets/logo-claro.webp" alt="Lemes Advogados" width="373" height="157"></a>
   <nav class="nav" aria-label="Principal"><a href="/">Início</a><a href="/#areas">Áreas</a><a href="/noticias/">Notícias</a><a href="/#contato">Contato</a></nav>
   <a class="bar__phone" href="tel:+5511995155021">(11) 99515-5021</a>
-  <a class="btn btn--line btn--sm" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> WhatsApp</a>
+  <a class="btn btn--line btn--sm" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Nome%20negativado%20indevidamente%20pelo%20banco%3A%20o%20que%20fazer%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> WhatsApp</a>
  </div>
 </header>
 </div>
@@ -317,6 +323,14 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
 <p>Antes de incluir seu nome, você deve ser comunicado por escrito. O <strong>art. 43, § 2º, do Código de Defesa do Consumidor (CDC)</strong> exige essa comunicação, e a <strong>Súmula 359 do STJ</strong> estabelece que cabe ao órgão mantenedor do cadastro de proteção ao crédito (o birô) fazer a notificação do devedor antes da inscrição.</p>
 <p>Ou seja, a falta de notificação é, em regra, discutida com o birô de crédito, e não com o banco. Já a existência ou não da dívida é discutida com o banco. Essa distinção importa na hora de saber contra quem entrar com a ação.</p>
 <hr>
+
+
+        <aside class="art-cta" aria-label="Atendimento pelo WhatsApp">
+          <p class="art-cta__kicker">Análise do seu caso</p>
+          <p class="art-cta__t">Está passando por uma situação parecida?</p>
+          <p class="art-cta__p">Cada caso depende do contrato e dos documentos. Se quiser tirar uma dúvida com o advogado antes de decidir o próximo passo, fale diretamente pelo WhatsApp.</p>
+          <a class="btn btn--sm" data-loc="article_mid" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Nome%20negativado%20indevidamente%20pelo%20banco%3A%20o%20que%20fazer%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> Tirar dúvida no WhatsApp</a>
+        </aside>
 <h2>IV — Quando cabe dano moral</h2>
 <p>O CDC se aplica aos bancos (<strong>Súmula 297 do STJ</strong>) e o <strong>art. 14 do CDC</strong> responsabiliza o fornecedor, independentemente de culpa, pelos danos causados por defeito na prestação do serviço. Quando a negativação decorre de fraude praticada por terceiros, a <strong>Súmula 479 do STJ</strong> reforça a responsabilidade objetiva do banco.</p>
 <p>Há, porém, uma limitação importante. A <strong>Súmula 385 do STJ</strong> estabelece que, da anotação irregular em cadastro de proteção ao crédito, <strong>não cabe indenização por dano moral quando preexistente legítima inscrição</strong>, ressalvado o direito ao cancelamento.</p>
@@ -343,7 +357,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
 </ul>
 <p>Depois do pedido inicial, há audiência de conciliação, a defesa do banco e, se necessário, audiência de instrução, antes da sentença. O valor de eventual indenização é fixado pelo juiz conforme as circunstâncias de cada caso.</p>
 <p>Questões de consumo e bancárias fazem parte da nossa atuação em <a href="/civel/">Direito Cível</a>. Nos casos que acompanhamos, o cliente recebe aviso de toda movimentação processual e não precisa ficar consultando o tribunal.</p>
-<p>Se o seu nome foi negativado e você quer entender o que pode ser feito, <a href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta">fale com um advogado pelo WhatsApp</a>.</p>
+<p>Se o seu nome foi negativado e você quer entender o que pode ser feito, <a data-loc="article_inline" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Nome%20negativado%20indevidamente%20pelo%20banco%3A%20o%20que%20fazer%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">fale com um advogado pelo WhatsApp</a>.</p>
 <hr>
 <h2>VII — Perguntas frequentes</h2>
 <p><strong>Paguei a dívida e meu nome continua negativado. Quanto tempo o banco tem para tirar?</strong>
@@ -362,7 +376,7 @@ O art. 43, § 1º, do CDC limita as informações negativas a, no máximo, cinco
         <div style="background: var(--paper2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); margin-block: 4rem; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; clear: both;">
           <h2 style="font-family: var(--display); font-size: var(--s1); font-weight: 600; margin-top: 0;">Ficou com alguma dúvida?</h2>
           <p style="color: var(--ink2); font-size: var(--s0); margin-bottom: 0.5rem; max-width: 60ch;">Se você se identificou com este caso e deseja entender melhor os seus direitos, entre em contato direto com a nossa equipe.</p>
-          <a class="btn" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> Falar com o Advogado</a>
+          <a class="btn" data-loc="article_footer" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Nome%20negativado%20indevidamente%20pelo%20banco%3A%20o%20que%20fazer%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> Falar com o Advogado</a>
         </div>
       </section>
     
@@ -390,7 +404,7 @@ O art. 43, § 1º, do CDC limita as informações negativas a, no máximo, cinco
   </div>
   <div>
    <h2 class="foot__t">Contato</h2>
-   <a href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener">WhatsApp (11) 99515-5021</a>
+   <a href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Nome%20negativado%20indevidamente%20pelo%20banco%3A%20o%20que%20fazer%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">WhatsApp (11) 99515-5021</a>
    <a href="mailto:diego@lemesadvogados.com">diego@lemesadvogados.com</a>
    <p>Rua Coronel Melo de Oliveira, 557</p>
    <p>Perdizes, São Paulo/SP · 05011-040</p>
@@ -404,7 +418,7 @@ O art. 43, § 1º, do CDC limita as informações negativas a, no máximo, cinco
  </div>
 </footer>
 
-<a class="fab" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg><span>Fale conosco</span></a>
+<a class="fab" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Nome%20negativado%20indevidamente%20pelo%20banco%3A%20o%20que%20fazer%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg><span>WhatsApp</span></a>
 
 <script>
 

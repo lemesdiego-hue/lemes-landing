@@ -265,6 +265,12 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
     .prose table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-size: var(--s-1); }
     .prose th, .prose td { border: 1px solid var(--line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; }
     .prose th { background: var(--paper2); font-weight: 700; color: var(--ink); }
+    .art-cta { background: var(--paper2); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: 1.35rem 1.5rem; margin-block: 2.2rem; display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-start; }
+    .art-cta__kicker { font-family: var(--ui); font-size: var(--s-1); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin: 0; }
+    .art-cta__t { font-family: var(--display); font-size: var(--s1); font-weight: 600; color: var(--ink); line-height: 1.25; margin: 0; }
+    .art-cta__p { color: var(--ink2); font-size: var(--s0); margin: 0 0 0.35rem; max-width: 60ch; }
+    .fab span { display: inline; font-size: .92rem; }
+    @media (max-width: 519px) { .fab { min-height: 3.1rem; padding: 0 1em; } }
   
 </style>
 </head>
@@ -275,7 +281,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
   <a class="brand" href="/" aria-label="Lemes Advogados — início"><img src="/assets/logo-claro.webp" alt="Lemes Advogados" width="373" height="157"></a>
   <nav class="nav" aria-label="Principal"><a href="/">Início</a><a href="/#areas">Áreas</a><a href="/noticias/">Notícias</a><a href="/#contato">Contato</a></nav>
   <a class="bar__phone" href="tel:+5511995155021">(11) 99515-5021</a>
-  <a class="btn btn--line btn--sm" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> WhatsApp</a>
+  <a class="btn btn--line btn--sm" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Juizado%20sem%20advogado%20contra%20banco%3A%20quando%20contratar%20um%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> WhatsApp</a>
  </div>
 </header>
 </div>
@@ -323,6 +329,14 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
 <p>Um ponto técnico frequente: se o banco junta um contrato com assinatura que você não reconhece, é preciso impugnar a autenticidade de forma expressa. Pelo <strong>art. 429, II, do Código de Processo Civil</strong>, o ônus de provar a autenticidade passa a ser de quem produziu o documento. Deixar de impugnar no momento certo pode enfraquecer o caso. E se a prova necessária for uma perícia complexa, o Juizado pode extinguir o processo (<strong>art. 51, II</strong>), o que também precisa ser previsto.</p>
 <p><strong>Esta é uma das fases em que a orientação de um advogado costuma fazer mais diferença.</strong></p>
 <hr>
+
+
+        <aside class="art-cta" aria-label="Atendimento pelo WhatsApp">
+          <p class="art-cta__kicker">Análise do seu caso</p>
+          <p class="art-cta__t">Está passando por uma situação parecida?</p>
+          <p class="art-cta__p">Cada caso depende do contrato e dos documentos. Se quiser tirar uma dúvida com o advogado antes de decidir o próximo passo, fale diretamente pelo WhatsApp.</p>
+          <a class="btn btn--sm" data-loc="article_mid" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Juizado%20sem%20advogado%20contra%20banco%3A%20quando%20contratar%20um%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> Tirar dúvida no WhatsApp</a>
+        </aside>
 <h2>IV — Fase 3: a sentença e os embargos de declaração</h2>
 <p>Se a sentença for omissa, contraditória ou obscura, cabem <strong>embargos de declaração</strong> (<strong>art. 48</strong>), no prazo de <strong>cinco dias</strong> (<strong>art. 49</strong>). Eles não servem para rediscutir o mérito, mas para corrigir esses defeitos.</p>
 <hr>
@@ -343,7 +357,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
 <hr>
 <h2>VII — Como o escritório atua</h2>
 <p>Assumimos processos já em andamento, inclusive os iniciados sem advogado, em qualquer dessas fases. Questões bancárias e de consumo fazem parte da nossa atuação em <a href="/civel/">Direito Cível</a>. Quando acompanhamos um caso, o cliente é avisado de toda movimentação processual, sem precisar consultar o site do tribunal nem se preocupar com prazos.</p>
-<p>Se você já tem processo no Juizado contra o banco e quer saber em que pé está, <a href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta">fale com um advogado pelo WhatsApp</a>. Tenha em mãos o número do processo.</p>
+<p>Se você já tem processo no Juizado contra o banco e quer saber em que pé está, <a data-loc="article_inline" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Juizado%20sem%20advogado%20contra%20banco%3A%20quando%20contratar%20um%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">fale com um advogado pelo WhatsApp</a>. Tenha em mãos o número do processo.</p>
 <hr>
 <h2>VIII — Perguntas frequentes</h2>
 <p><strong>Posso contratar advogado no meio do processo?</strong>
@@ -362,7 +376,7 @@ Sim. No recurso, o recorrente vencido é condenado em custas e honorários advoc
         <div style="background: var(--paper2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); margin-block: 4rem; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; clear: both;">
           <h2 style="font-family: var(--display); font-size: var(--s1); font-weight: 600; margin-top: 0;">Ficou com alguma dúvida?</h2>
           <p style="color: var(--ink2); font-size: var(--s0); margin-bottom: 0.5rem; max-width: 60ch;">Se você se identificou com este caso e deseja entender melhor os seus direitos, entre em contato direto com a nossa equipe.</p>
-          <a class="btn" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> Falar com o Advogado</a>
+          <a class="btn" data-loc="article_footer" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Juizado%20sem%20advogado%20contra%20banco%3A%20quando%20contratar%20um%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg> Falar com o Advogado</a>
         </div>
       </section>
     
@@ -390,7 +404,7 @@ Sim. No recurso, o recorrente vencido é condenado em custas e honorários advoc
   </div>
   <div>
    <h2 class="foot__t">Contato</h2>
-   <a href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener">WhatsApp (11) 99515-5021</a>
+   <a href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Juizado%20sem%20advogado%20contra%20banco%3A%20quando%20contratar%20um%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">WhatsApp (11) 99515-5021</a>
    <a href="mailto:diego@lemesadvogados.com">diego@lemesadvogados.com</a>
    <p>Rua Coronel Melo de Oliveira, 557</p>
    <p>Perdizes, São Paulo/SP · 05011-040</p>
@@ -404,7 +418,7 @@ Sim. No recurso, o recorrente vencido é condenado em custas e honorários advoc
  </div>
 </footer>
 
-<a class="fab" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg><span>Fale conosco</span></a>
+<a class="fab" href="https://wa.me/5511995155021?text=Ol%C3%A1%2C%20vim%20pelo%20site%20ap%C3%B3s%20ler%20o%20artigo%20%22Juizado%20sem%20advogado%20contra%20banco%3A%20quando%20contratar%20um%22%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20caso." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.5 23.5l1.6-5.8A11.4 11.4 0 1 1 12 23.4a11.5 11.5 0 0 1-5.5-1.4L.5 23.5zM6.8 20l.4.2a9.5 9.5 0 1 0-3.2-3.2l.2.4-1 3.5 3.6-.9z"/></svg><span>WhatsApp</span></a>
 
 <script>
 

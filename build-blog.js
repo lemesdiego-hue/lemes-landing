@@ -83,10 +83,31 @@ function formatBrazilianDate(dateStr) {
   return `${day} de ${month} de ${year}`;
 }
 
+// Monta URL do WhatsApp personalizada por artigo mantendo "vim pelo site" (usado por detectarOrigem no bot)
+function buildArticleWhatsUrl(baseWhats, topicTitle) {
+  const base = String(baseWhats || 'https://wa.me/5511995155021').split('?')[0];
+  const cleanTopic = String(topicTitle || '').replace(/\s+/g, ' ').trim();
+  const shortTopic = cleanTopic.length > 75 ? cleanTopic.slice(0, 72).replace(/\s+\S*$/, '') : cleanTopic;
+  const text = shortTopic
+    ? `Olá, vim pelo site após ler o artigo "${shortTopic}" e gostaria de tirar uma dúvida sobre o meu caso.`
+    : 'Olá, vim pelo site e gostaria de tirar uma dúvida sobre o meu caso.';
+  return `${base}?text=${encodeURIComponent(text)}`;
+}
+
+// Insere CTA discreto no meio do artigo (antes do 4º h2 ou do 3º em textos médios)
+function injectMidArticleCta(htmlBody, ctaHtml) {
+  const matches = [...htmlBody.matchAll(/<h2\b[^>]*>/gi)];
+  if (matches.length < 3) return htmlBody;
+  const targetIdx = matches.length >= 5 ? 3 : 2;
+  const pos = matches[targetIdx].index;
+  return `${htmlBody.slice(0, pos)}\n${ctaHtml}\n${htmlBody.slice(pos)}`;
+}
+
 // Template Base da Página (Cabeçalho, Rodapé, CSS do escritório)
 function getHtmlTemplate(title, meta, canonical, bodyContent, constants, opts = {}) {
-  const { ogImage, ogType = 'website', jsonLd } = opts;
-  const { CSS, JS, ZAP_SVG, WHATS, NAP, FONTS } = constants;
+  const { ogImage, ogType = 'website', jsonLd, whatsUrl, fabLabel = 'Fale conosco' } = opts;
+  const { CSS, JS, ZAP_SVG, NAP, FONTS } = constants;
+  const WHATS = whatsUrl || constants.WHATS;
   // Imagem de compartilhamento: a do post (frontmatter image) ou a padrão do site
   const ogImg = ogImage ? `${constants.LANDING}${ogImage}` : `${constants.LANDING}/assets/og-lemes-advogados.jpg`;
   
@@ -105,6 +126,12 @@ function getHtmlTemplate(title, meta, canonical, bodyContent, constants, opts = 
     .prose table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-size: var(--s-1); }
     .prose th, .prose td { border: 1px solid var(--line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; }
     .prose th { background: var(--paper2); font-weight: 700; color: var(--ink); }
+    .art-cta { background: var(--paper2); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: 1.35rem 1.5rem; margin-block: 2.2rem; display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-start; }
+    .art-cta__kicker { font-family: var(--ui); font-size: var(--s-1); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin: 0; }
+    .art-cta__t { font-family: var(--display); font-size: var(--s1); font-weight: 600; color: var(--ink); line-height: 1.25; margin: 0; }
+    .art-cta__p { color: var(--ink2); font-size: var(--s0); margin: 0 0 0.35rem; max-width: 60ch; }
+    .fab span { display: inline; font-size: .92rem; }
+    @media (max-width: 519px) { .fab { min-height: 3.1rem; padding: 0 1em; } }
   `;
 
   return `<!DOCTYPE html>
@@ -196,7 +223,7 @@ ${extraCss}
  </div>
 </footer>
 
-<a class="fab" href="${WHATS}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${ZAP_SVG}<span>Fale conosco</span></a>
+<a class="fab" href="${WHATS}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${ZAP_SVG}<span>${fabLabel}</span></a>
 
 <script>
 ${JS}
@@ -285,7 +312,22 @@ async function main() {
       bodyWithCta = bodyWithCta.replace('[[fecho]]', `<p class="eyebrow" style="margin-top: 3rem;">Lemes Advogados</p>`);
     }
 
-    const htmlBody = marked(bodyWithCta);
+    const articleWhats = buildArticleWhatsUrl(constants.WHATS, post.seoTitle || post.title);
+    const midCtaHtml = `
+        <aside class="art-cta" aria-label="Atendimento pelo WhatsApp">
+          <p class="art-cta__kicker">Análise do seu caso</p>
+          <p class="art-cta__t">Está passando por uma situação parecida?</p>
+          <p class="art-cta__p">Cada caso depende do contrato e dos documentos. Se quiser tirar uma dúvida com o advogado antes de decidir o próximo passo, fale diretamente pelo WhatsApp.</p>
+          <a class="btn btn--sm" data-loc="article_mid" href="${articleWhats}" target="_blank" rel="noopener">${constants.ZAP_SVG} Tirar dúvida no WhatsApp</a>
+        </aside>`;
+
+    let htmlBody = marked(bodyWithCta);
+    // Personaliza links genéricos do WhatsApp dentro do texto do artigo
+    htmlBody = htmlBody.replace(
+      /<a href="https:\/\/wa\.me\/5511995155021[^"]*">/g,
+      `<a data-loc="article_inline" href="${articleWhats}" target="_blank" rel="noopener">`
+    );
+    htmlBody = injectMidArticleCta(htmlBody, midCtaHtml);
     const formattedDate = formatBrazilianDate(post.date);
 
     const pageContentHtml = `
@@ -304,7 +346,7 @@ async function main() {
         <div style="background: var(--paper2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); margin-block: 4rem; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; clear: both;">
           <h2 style="font-family: var(--display); font-size: var(--s1); font-weight: 600; margin-top: 0;">Ficou com alguma dúvida?</h2>
           <p style="color: var(--ink2); font-size: var(--s0); margin-bottom: 0.5rem; max-width: 60ch;">Se você se identificou com este caso e deseja entender melhor os seus direitos, entre em contato direto com a nossa equipe.</p>
-          <a class="btn" href="${constants.WHATS}" target="_blank" rel="noopener">${constants.ZAP_SVG} Falar com o Advogado</a>
+          <a class="btn" data-loc="article_footer" href="${articleWhats}" target="_blank" rel="noopener">${constants.ZAP_SVG} Falar com o Advogado</a>
         </div>
       </section>
     `;
@@ -361,7 +403,7 @@ async function main() {
       canonical,
       pageContentHtml,
       constants,
-      { ogImage: post.image, ogType: 'article', jsonLd }
+      { ogImage: post.image, ogType: 'article', jsonLd, whatsUrl: articleWhats, fabLabel: 'WhatsApp' }
     );
 
     await fs.writeFile(path.join(postDistDir, 'index.html'), fullPageHtml, 'utf8');
