@@ -23,6 +23,8 @@ A **Lei 9.099/95** organiza o Juizado:
 - Se a outra parte estiver com advogado (o que é a regra no caso dos bancos), quem está sozinho pode, se quiser, ter assistência judiciária prestada por órgão instituído junto ao Juizado (**art. 9º, § 1º**).
 - Em primeiro grau, o acesso ao Juizado não depende de pagamento de custas (**art. 54**), e a sentença não condena o vencido em custas e honorários, salvo litigância de má-fé (**art. 55**).
 
+Ainda não entrou com a ação? Veja o [passo a passo para fazer o pedido no Juizado sem advogado](/noticias/como-entrar-juizado-especial-sem-advogado-passo-a-passo/).
+
 Ou seja, entrar sozinho é um direito. A questão é saber até onde é prudente seguir sem apoio técnico.
 
 ---
