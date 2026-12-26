@@ -264,6 +264,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
     .prose ul, .prose ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
     .prose li { margin-bottom: 0.5rem; }
     .prose table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-size: var(--s-1); }
+    @media (max-width: 640px) { .prose table { display: block; overflow-x: auto; overflow-wrap: normal; } .prose table th, .prose table td { padding: 0.5rem 0.4rem !important; font-size: 0.82rem; } }
     .prose th, .prose td { border: 1px solid var(--line); padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; }
     .prose th { background: var(--paper2); font-weight: 700; color: var(--ink); }
     .art-cta { background: var(--paper2); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: 1.35rem 1.5rem; margin-block: 2.2rem; display: flex; flex-direction: column; gap: 0.65rem; align-items: flex-start; }
