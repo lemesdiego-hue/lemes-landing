@@ -40,6 +40,8 @@ NAP = {
     "url": "https://www.lemesadvogados.com",
 }
 
+# Áreas cujo nome não leva "Direito" antes no selo do topo (evita "Direito Direito Aéreo", "Direito Divórcio").
+SEM_DIREITO = {"aereo", "divorcio", "familia", "inventario", "veiculos"}
 PRACTICES = [
     ("trabalhista",   "Trabalhista"),
     ("civel",         "Cível"),
@@ -1011,51 +1013,48 @@ PAGES["inventario"] = {
 
 PAGES["aereo"] = {
  "slug":"aereo",
- "title":"Advogado de Direito Aéreo | Overbooking e Voo | Lemes",
- "meta":"Overbooking, preterição de embarque, mala extraviada ou atraso de voo? Saiba seus direitos pela Resolução 400 da ANAC. Fale pelo WhatsApp.",
- "h1":"Direito do Passageiro Aéreo",
- "hero_sub":"Overbooking, preterição de embarque, voo atrasado ou cancelado, mala extraviada? Você pode ter direito a reacomodação, reembolso e indenização.",
- "hero_note":"Resolução 400 da ANAC · Indenização ao passageiro · Análise sem custo",
+ "title":"Advogado para Voo Cancelado ou Atrasado em São Paulo",
+ "meta":"Voo cancelado, atraso, overbooking ou mala extraviada? Veja o que a companhia deve oferecer pelas regras de 2026, as provas e quando cabe ação.",
+ "h1":"Advogado para Voo Cancelado, Atrasado ou Overbooking",
+ "hero_sub":"Voo atrasado ou cancelado, embarque negado, conexão perdida ou mala extraviada. Analiso os documentos e explico quais direitos se aplicam ao seu caso.",
+ "hero_note":"Escritório em Perdizes, São Paulo · Atendimento presencial ou por WhatsApp",
  "knows":["Direito Aéreo","Direito do passageiro","Overbooking","Preterição de embarque","Bagagem extraviada","Atraso de voo","Resolução 400 ANAC"],
  "sit_eyebrow":"Problemas no voo",
  "sit_h2":"O que aconteceu com você",
- "sit_sub":"Em todas estas situações a companhia aérea pode ter obrigações com o passageiro.",
+ "sit_sub":"Veja as situações mais comuns. A solução depende da causa, do prejuízo e das provas.",
  "cards":[
-  {"t":"Overbooking","d":"A companhia vendeu mais assentos do que a capacidade e você ficou sem lugar? Há direito a compensação."},
-  {"t":"Preterição de embarque","d":"Foi impedido de embarcar mesmo com passagem e check-in? A ANAC prevê reacomodação, reembolso e compensação financeira."},
-  {"t":"Mala extraviada","d":"Bagagem perdida, violada ou danificada gera direito a indenização pelos prejuízos."},
-  {"t":"Atraso e cancelamento","d":"Atrasos geram assistência (alimentação, hospedagem) e, conforme o caso, reembolso e danos morais."},
-  {"t":"Voo remarcado","d":"Mudança de horário sem aviso adequado pode dar direito a reacomodação ou reembolso integral."},
-  {"t":"Danos morais","d":"Perder compromisso, viagem ou conexão por falha da companhia pode render indenização."},
+  {"t": "Voo cancelado", "d": "Você escolhe entre outro voo, reembolso ou outro meio de transporte, quando possível."},
+  {"t": "Voo atrasado", "d": "Alimentação após 2 horas. Após 4 horas, hotel em caso de pernoite e direito de escolha."},
+  {"t": "Overbooking", "d": "Embarque negado gera compensação imediata, além de outro voo ou reembolso."},
+  {"t": "Conexão perdida", "d": "Se a causa foi da companhia, ela deve oferecer reacomodação ou reembolso."},
+  {"t": "Mala extraviada", "d": "Prazo de 7 dias para devolver em voo nacional e de 21 dias em voo internacional."},
+  {"t": "Horário alterado", "d": "Mudança relevante, ou avisada com menos de 72 horas, permite outro voo ou reembolso."},
  ],
  "prose":[
-  {"h2":"Quais são meus direitos em caso de overbooking?",
-   "p":["No overbooking, quando há mais passageiros do que assentos, a companhia deve primeiro procurar <strong>voluntários</strong> para remarcar, mediante compensação acordada. Não havendo voluntários, ocorre a <strong>preterição</strong>, e o passageiro preterido tem direito a <strong>reacomodação em outro voo</strong>, <strong>reembolso</strong> ou execução do serviço por outra modalidade, além de <strong>compensação financeira</strong> prevista na Resolução 400 da ANAC e, conforme o prejuízo, indenização por danos morais."]},
-  {"h2":"O que fazer quando a mala é extraviada",
-   "p":["Registre imediatamente o <strong>RIB (Registro de Irregularidade de Bagagem)</strong> no balcão da companhia, ainda no aeroporto. A empresa tem prazo para localizar e devolver a bagagem; não devolvendo, deve <strong>indenizar</strong> os prejuízos. Guarde comprovantes do conteúdo e dos gastos com itens essenciais que você precisou comprar."]},
-  {"h2":"Como funciona a Resolução 400 da ANAC",
-   "p":["A <strong>Resolução ANAC nº 400/2016</strong> reúne as regras de proteção ao passageiro: assistência material em atrasos (a partir de 1h, comunicação; 2h, alimentação; 4h, hospedagem e transporte quando necessário), regras de reacomodação e reembolso, e a compensação em caso de preterição. Esses direitos se somam à proteção do Código de Defesa do Consumidor."]},
-  {"h2":"Posso ser indenizado por atraso de voo?",
-   "p":["Sim, dependendo do tempo de atraso e dos prejuízos. Além da assistência material, atrasos longos e cancelamentos que causem perda de compromissos, diárias ou conexões podem gerar <strong>reembolso</strong> e <strong>indenização por danos morais e materiais</strong>. Guarde cartão de embarque, comprovantes e prints das comunicações da companhia."]},
+  {"h2": "O que a companhia deve oferecer", "id": "direitos", "p": ["As regras estão na <a href=\"https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016\" rel=\"noopener\" target=\"_blank\">Resolução nº 400/2016 da ANAC</a>, alterada em 2026 pela Resolução nº 813. Em resumo:"], "table": {"head": ["Situação", "O que você pode exigir"], "rows": [["Espera de mais de 2 horas", "Alimentação"], ["Espera de mais de 4 horas com pernoite", "Hotel e transporte"], ["Atraso de mais de 4 horas ou cancelamento", "Outro voo, reembolso ou outro transporte, à sua escolha"], ["Embarque negado contra a vontade", "Compensação de 250 DES (voo nacional) ou 500 DES (internacional), além das opções acima"], ["Mala não devolvida no prazo", "Indenização em até 7 dias depois do prazo"]]}, "after": ["DES é uma unidade internacional convertida em reais pela cotação do dia. A assistência é devida mesmo em caso de mau tempo. Veja o <a href=\"/noticias/voo-cancelado-atraso-overbooking-bagagem-direitos-passageiro/\">guia completo sobre voo atrasado ou cancelado</a>."]},
+  {"h2": "Quando cabe indenização por voo atrasado ou cancelado", "id": "indenizacao", "p": ["Nem todo atraso gera indenização. O juiz avalia a <strong>causa</strong>, a <strong>assistência</strong> prestada, o tempo de atraso e o <strong>prejuízo comprovado</strong>. Para o dano moral, a lei exige mostrar que ele ocorreu e a sua extensão (Código Brasileiro de Aeronáutica, art. 251-A).", "Problema interno da companhia costuma ser tratado como risco do negócio. Já o fechamento do aeroporto por mau tempo, por exemplo, pode afastar a responsabilidade dela (art. 256)."]},
+  {"h2": "Os processos contra companhias aéreas estão suspensos?", "id": "stf", "p": ["<strong>Só uma parte.</strong> O STF vai decidir, no Tema 1.417, qual lei vale quando a causa é força maior, como mau tempo ou ordem de autoridade. Os processos sobre essas causas estão suspensos. Os que tratam de falha interna da companhia, em regra, podem seguir. Situação consultada em 26/12/2026."]},
+  {"h2": "Que provas guardar", "id": "provas", "p": ["Quanto mais cedo você reunir, melhor:"], "ul": ["passagem e cartões de embarque, do voo original e do novo;", "motivo do atraso ou cancelamento por escrito, que a companhia deve fornecer se você pedir;", "fotos do painel, mensagens e protocolos;", "notas de comida, hotel, transporte e passagem nova;", "registro da bagagem (RIB), feito ainda no aeroporto;", "prova do compromisso ou da reserva que você perdeu."]},
+  {"h2": "Qual é o prazo e onde entrar com a ação", "id": "prazo", "p": ["Por segurança, considere <strong>2 anos</strong> da data do voo. Em voo nacional, há quem aplique 5 anos, mas o tema é discutido.", "O passageiro pode, em regra, propor a ação no foro do <strong>próprio domicílio</strong>. Causas de até 40 salários mínimos podem ir ao <a href=\"/civel/#pequenas-causas\">Juizado Especial</a>."]},
  ],
- "steps_h2":"Como buscamos sua indenização",
+ "steps_h2":"Como conduzo o caso",
  "steps":[
-  {"t":"Você relata o ocorrido","d":"Mande pelo WhatsApp o que aconteceu e os comprovantes (passagem, protocolos, gastos)."},
-  {"t":"Avalio seus direitos","d":"Analiso o caso à luz da Resolução 400 da ANAC e do CDC e estimo a indenização cabível."},
-  {"t":"Cobramos a companhia","d":"Buscamos acordo ou ação judicial contra a companhia aérea, e você acompanha tudo."},
+  {"t": "Você conta o que houve", "d": "Envie pelo WhatsApp o relato, a passagem e os comprovantes que tiver."},
+  {"t": "Analiso causa e provas", "d": "Verifico o motivo do problema, a assistência prestada e os prejuízos documentados."},
+  {"t": "Definimos o caminho", "d": "Reclamação à companhia, acordo ou ação, com aviso de cada etapa."},
  ],
  "faq_h2":"Perguntas frequentes sobre direito do passageiro",
  "faqs":[
-  {"q":"Quais são meus direitos em caso de overbooking?","a":["Se não houver voluntários para remarcar, o passageiro preterido tem direito a reacomodação, reembolso ou execução por outra modalidade, mais a compensação financeira da Resolução 400 da ANAC e, conforme o prejuízo, indenização por danos morais."]},
-  {"q":"O que fazer quando a mala é extraviada?","a":["Registre o RIB no balcão da companhia ainda no aeroporto e guarde comprovantes. A empresa deve localizar a bagagem no prazo previsto e, não o fazendo, indenizar os prejuízos e os gastos com itens essenciais."]},
-  {"q":"Como funciona a resolução 400 da ANAC?","a":["A Resolução ANAC 400/2016 define a proteção ao passageiro: assistência material em atrasos, regras de reacomodação e reembolso e compensação por preterição. Esses direitos se somam aos do Código de Defesa do Consumidor."]},
-  {"q":"Posso ser indenizado por atraso de voo?","a":["Sim. Além da assistência material, atrasos longos e cancelamentos com prejuízo (perda de compromissos, diárias, conexões) podem gerar reembolso e indenização por danos morais e materiais."]},
-  {"q":"O que é preterição de embarque?","a":["É quando o passageiro com passagem e check-in é impedido de embarcar, geralmente por overbooking. Gera direito a reacomodação, reembolso e compensação financeira prevista na Resolução 400 da ANAC."]},
+  {"q": "Voo cancelado dá direito a indenização?", "a": ["Depende da causa, da assistência e do prejuízo comprovado. O direito a outro voo ou ao reembolso existe em qualquer cancelamento."]},
+  {"q": "Quantas horas de atraso dão direito a escolher outro voo ou reembolso?", "a": ["Mais de 4 horas. Antes disso, a companhia já deve oferecer alimentação quando a espera passa de 2 horas."]},
+  {"q": "A companhia alegou mau tempo. Tenho algum direito?", "a": ["Sim. Alimentação, hotel em caso de pernoite, outro voo ou reembolso continuam devidos. A indenização, porém, pode ser afastada se ela provar que não tinha como evitar o dano."]},
+  {"q": "O que fazer se a mala não chegou?", "a": ["Registre o RIB no balcão antes de sair do desembarque e guarde as notas do que precisou comprar. O prazo para devolver é de 7 dias em voo nacional e 21 em internacional."]},
+  {"q": "Fui impedido de embarcar por overbooking. O que recebo?", "a": ["Compensação imediata de 250 DES em voo nacional ou 500 DES em internacional, além de outro voo ou reembolso, à sua escolha."]},
  ],
- "band_h2":"Teve problema no voo? Verifique seus direitos",
- "band_sub":"Envie passagem, protocolos e comprovantes pelo WhatsApp. Avalio sem custo a indenização cabível.",
+ "band_h2":"Teve problema no voo?",
+ "band_sub":"Envie a passagem, os protocolos e os comprovantes pelo WhatsApp. Explico quais direitos se aplicam e o caminho possível.",
  "contact_h2":"Fale com um advogado de direito aéreo",
- "about_line":"Atuação na defesa do passageiro aéreo — overbooking, bagagem, atrasos e cancelamentos — com base na Resolução 400 da ANAC e no CDC.",
+ "about_line":"Atuação na defesa do passageiro aéreo: atrasos, cancelamentos, overbooking e bagagem.",
 }
 
 PAGES["previdenciario"] = {
@@ -1446,7 +1445,7 @@ BANC_JEC = r"""
     <p>Em causas de até 20 salários mínimos, a lei permite começar a ação no Juizado Especial Cível sem advogado. Do outro lado, o banco costuma vir com advogado, contrato e uma defesa padronizada. Há fases em que a orientação técnica faz diferença, e uma delas exige advogado por lei.</p></div></div>
    <div class="cards cards--3">
     <div class="card"><span class="card__tag">Fase 1</span><h3>Audiência de instrução</h3><p>É quando se produzem as provas: depoimentos, testemunhas e documentos. O advogado lê a defesa do banco, prepara as perguntas e aponta o que ainda falta provar.</p></div>
-    <div class="card"><span class="card__tag">Fase 2</span><h3>Recurso: advogado obrigatório</h3><p>Para recorrer da sentença, ou responder ao recurso do banco, a lei exige advogado (art. 41, § 2º, da Lei 9.099/95). O prazo é de 10 dias a partir da ciência da sentença.</p></div>
+    <div class="card"><span class="card__tag">Fase 2</span><h3>Recurso: advogado obrigatório</h3><p>Para recorrer da sentença, ou responder ao recurso do banco, a lei exige advogado (art. 41, § 2º, da Lei 9.099/95). O prazo é de 10 dias úteis a partir da ciência da sentença.</p></div>
     <div class="card"><span class="card__tag">Fase 3</span><h3>Cumprimento de sentença</h3><p>Com a decisão, é preciso conferir se o banco pagou o valor certo, com correção e juros, e pedir as medidas cabíveis quando ele não paga.</p></div>
    </div>
    <div class="sec-foot"><a class="btn" href="$whats" target="_blank" rel="noopener" data-loc="juizado">$zap Enviar o número do processo</a><small>O advogado pode entrar no processo em qualquer fase.</small></div>
@@ -1498,7 +1497,7 @@ PAGES["bancario"] = {
  "whats": WHATS_BANC,
  "nav": ('<a href="/">Início</a><a href="#juizado">Juizado</a><a href="#acompanhamento">Acompanhamento</a>'
          '<a href="#perguntas">Dúvidas</a><a href="#contato">Contato</a>'),
- "title":"Advogado de Direito Bancário em SP | Juizado | Lemes",
+ "title":"Advogado Bancário em SP: Empréstimo Não Contratado e Pix",
  "meta":"Golpe do Pix, consignado não contratado, RMC/RCC, nome negativado ou tarifa indevida? Advogado acompanha seu processo contra o banco em SP.",
  "h1":"Problema com banco? Seu processo acompanhado por advogado, <em>do começo ao fim.</em>",
  "hero_sub":"Golpe do Pix, empréstimo consignado que você não fez, cartão RMC/RCC no INSS, nome negativado ou tarifa cobrada sem autorização. Se você já entrou no Juizado sozinho, o advogado assume o processo na fase em que ele está.",
@@ -1512,7 +1511,7 @@ PAGES["bancario"] = {
   {"t":"Consignado que você não contratou","d":"Desconto de empréstimo que você não pediu no benefício do INSS ou no salário, com ou sem depósito do valor na sua conta.","href":_ART["emprestimo-consignado-nao-contratado-juizado"]},
   {"t":"Cartão consignado RMC/RCC","d":"Desconto mensal de cartão de crédito consignado no benefício, quando a intenção era um empréstimo comum ou nenhum cartão foi usado.","href":_ART["cartao-consignado-rmc-rcc-inss-cancelar-devolucao"]},
   {"t":"Nome negativado indevidamente","d":"Inclusão no Serasa, SPC ou Boa Vista por dívida que você não reconhece, que já foi paga ou que está em discussão.","href":_ART["nome-negativado-indevidamente-banco-dano-moral-juizado"]},
-  {"t":"Tarifas e seguros sem autorização","d":"Cesta de serviços, seguro ou título de capitalização descontado na conta sem contratação. O art. 42 do CDC trata da devolução em dobro do que foi cobrado indevidamente.","href":_ART["tarifas-seguros-descontados-sem-autorizacao-devolucao"]},
+  {"t":"Tarifas e seguros sem autorização","d":"Cesta de serviços, seguro ou título de capitalização descontado na conta sem contratação. O art. 42 do CDC trata da devolução em dobro do que foi cobrado e pago indevidamente.","href":_ART["tarifas-seguros-descontados-sem-autorizacao-devolucao"]},
   {"t":"Já tenho processo no Juizado","d":"Entrou sozinho e agora vem a audiência, a sentença, o recurso ou a cobrança do valor? O advogado pode assumir em qualquer fase.","href":"#juizado"},
  ],
  "after_cards": BANC_JEC.replace("$whats", WHATS_BANC).replace("$zap", ZAP_SVG),
@@ -1524,7 +1523,11 @@ PAGES["bancario"] = {
    "p":["Pelo <strong>art. 14 do Código de Defesa do Consumidor</strong>, o fornecedor de serviços responde pelos danos causados por defeito na prestação do serviço, independentemente de culpa. A <strong>Súmula 479 do STJ</strong> aplica essa lógica aos bancos: as instituições financeiras respondem objetivamente pelos danos gerados por fraudes e delitos praticados por terceiros no âmbito de operações bancárias.",
         "Isso não quer dizer que todo golpe gera devolução. A análise depende de como a fraude aconteceu, das movimentações registradas e das provas disponíveis, como extratos, protocolos de atendimento e boletim de ocorrência."]},
   {"h2":"Cobrança indevida e devolução em dobro", "id":"devolucao",
-   "p":["Quando o banco desconta tarifa, seguro, parcela de empréstimo ou cartão que você não contratou, é possível pedir o cancelamento e a devolução. O <strong>parágrafo único do art. 42 do CDC</strong> prevê que o consumidor cobrado em quantia indevida tem direito à repetição do indébito, por valor igual ao dobro do que pagou em excesso, salvo hipótese de engano justificável."]},
+   "p":["Quando o banco desconta tarifa, seguro, parcela de empréstimo ou cartão que você não contratou, é possível pedir o cancelamento e a devolução. O <strong>parágrafo único do art. 42 do CDC</strong> prevê que o consumidor cobrado em quantia indevida tem direito à repetição do indébito, por valor igual ao dobro do que pagou em excesso, salvo hipótese de engano justificável.",
+        "Em setembro de 2026, no <strong>Tema 929</strong>, o STJ definiu que não é preciso provar má-fé: basta a cobrança contrariar a boa-fé objetiva, e cabe ao fornecedor mostrar que agiu corretamente."]},
+  {"h2":"Empréstimo que você não contratou", "id":"emprestimo-nao-contratado",
+   "p":["Se você nega a assinatura do contrato, <strong>o banco precisa provar</strong> que ela é verdadeira (STJ, Tema 1.061). No INSS, desde a Lei nº 15.327/2026, o consignado exige liberação pelo próprio titular, com biometria, e não pode ser contratado por telefone nem por procuração.",
+        "Não use o dinheiro que caiu na conta e peça a cópia do contrato. O passo a passo está no guia sobre <a href=\"/noticias/emprestimo-consignado-nao-contratado-juizado/\">empréstimo consignado não contratado</a>."]},
   {"h2":"Quais documentos separar", "id":"documentos",
    "p":["Não é preciso ter tudo para a primeira conversa. O que você já tiver ajuda a entender o caso mais rápido:"],
    "ul":["Número do processo, se você já entrou no Juizado;",
@@ -1544,7 +1547,7 @@ PAGES["bancario"] = {
  "faq_h2":"Perguntas frequentes sobre processos contra bancos",
  "faqs":[
   {"q":"Entrei no Juizado sem advogado. Posso contratar agora?","a":["Sim. O advogado pode entrar no processo em qualquer fase: antes da audiência, depois da sentença, para o recurso ou no cumprimento de sentença. Basta a procuração, que pode ser assinada pelo celular."]},
-  {"q":"Preciso de advogado para recorrer da sentença?","a":["Sim. No Juizado Especial Cível, o recurso contra a sentença exige advogado (art. 41, § 2º, da Lei 9.099/95). O prazo é de 10 dias a partir da ciência da sentença, por isso vale buscar orientação logo que ela sair."]},
+  {"q":"Preciso de advogado para recorrer da sentença?","a":["Sim. No Juizado Especial Cível, o recurso contra a sentença exige advogado (art. 41, § 2º, da Lei 9.099/95). O prazo é de 10 dias úteis a partir da ciência da sentença, por isso vale buscar orientação logo que ela sair."]},
   {"q":"O banco tem de devolver o dinheiro do golpe do Pix?","a":["Depende de como o golpe aconteceu. A Súmula 479 do STJ diz que as instituições financeiras respondem objetivamente pelos danos gerados por fraudes e delitos praticados por terceiros no âmbito de operações bancárias. Cada caso é analisado a partir dos extratos, dos protocolos e do boletim de ocorrência."]},
   {"q":"Apareceu um consignado que eu não fiz. O que faço primeiro?","a":["Guarde o extrato do benefício ou o contracheque, registre a reclamação no banco e anote o protocolo, e faça o boletim de ocorrência. Se o valor caiu na sua conta, não o utilize antes de receber orientação. O <a href=\"/noticias/emprestimo-consignado-nao-contratado-juizado/\">guia sobre consignado não contratado</a> explica o passo a passo."]},
   {"q":"Como vou saber o que acontece no meu processo?","a":["O escritório consulta os processos todos os dias. A cada movimentação, você recebe o aviso pelo WhatsApp com a explicação do que ela significa e do próximo passo."]},
@@ -1730,7 +1733,7 @@ def main():
     dist.mkdir()
 
     for slug, page in PAGES.items():
-        page["eyebrow_top"] = page.get("eyebrow") or (f"Direito {dict(PRACTICES)[slug]} · São Paulo" if slug in dict(PRACTICES) else "São Paulo")
+        page["eyebrow_top"] = page.get("eyebrow") or ((dict(PRACTICES)[slug] if slug in SEM_DIREITO else f"Direito {dict(PRACTICES)[slug]}") + " · São Paulo" if slug in dict(PRACTICES) else "São Paulo")
         # avisos de tamanho
         if len(page["title"]) > 60: warnings.append(f"[TITLE>60] {slug}: {len(page['title'])}")
         if len(page["meta"]) > 155: warnings.append(f"[META>155] {slug}: {len(page['meta'])}")

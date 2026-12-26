@@ -26,9 +26,9 @@ Meta  (142): Do que depende o honorário do inventário e quanto custam o ITCMD 
 H1: Advogado de Inventário em São Paulo
 
 ## /aereo — https://lemesadvogados.com/aereo/
-Title (53): Advogado de Direito Aéreo | Overbooking e Voo | Lemes
-Meta  (138): Overbooking, preterição de embarque, mala extraviada ou atraso de voo? Saiba seus direitos pela Resolução 400 da ANAC. Fale pelo WhatsApp.
-H1: Direito do Passageiro Aéreo
+Title (52): Advogado para Voo Cancelado ou Atrasado em São Paulo
+Meta  (143): Voo cancelado, atraso, overbooking ou mala extraviada? Veja o que a companhia deve oferecer pelas regras de 2026, as provas e quando cabe ação.
+H1: Advogado para Voo Cancelado, Atrasado ou Overbooking
 
 ## /previdenciario — https://lemesadvogados.com/previdenciario/
 Title (53): Advogado Previdenciário em SP | Aposentadoria | Lemes
@@ -56,7 +56,7 @@ Meta  (153): Alteração contratual, abertura de empresa, atas, cisão, incorpor
 H1: Alteração Contratual e Serviços Societários em São Paulo
 
 ## /bancario — https://lemesadvogados.com/bancario/
-Title (52): Advogado de Direito Bancário em SP | Juizado | Lemes
+Title (56): Advogado Bancário em SP: Empréstimo Não Contratado e Pix
 Meta  (139): Golpe do Pix, consignado não contratado, RMC/RCC, nome negativado ou tarifa indevida? Advogado acompanha seu processo contra o banco em SP.
 H1: Problema com banco? Seu processo acompanhado por advogado, <em>do começo ao fim.</em>
 

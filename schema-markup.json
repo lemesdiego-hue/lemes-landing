@@ -392,7 +392,7 @@
         "@type": "LegalService",
         "@id": "https://lemesadvogados.com/aereo/#legalservice",
         "name": "Lemes Sociedade Individual de Advogados",
-        "description": "Overbooking, preterição de embarque, mala extraviada ou atraso de voo? Saiba seus direitos pela Resolução 400 da ANAC. Fale pelo WhatsApp.",
+        "description": "Voo cancelado, atraso, overbooking ou mala extraviada? Veja o que a companhia deve oferecer pelas regras de 2026, as provas e quando cabe ação.",
         "url": "https://lemesadvogados.com/aereo/",
         "telephone": "+55-11-99515-5021",
         "email": "diego@lemesadvogados.com",
@@ -437,42 +437,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Quais são meus direitos em caso de overbooking?",
+            "name": "Voo cancelado dá direito a indenização?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Se não houver voluntários para remarcar, o passageiro preterido tem direito a reacomodação, reembolso ou execução por outra modalidade, mais a compensação financeira da Resolução 400 da ANAC e, conforme o prejuízo, indenização por danos morais."
+              "text": "Depende da causa, da assistência e do prejuízo comprovado. O direito a outro voo ou ao reembolso existe em qualquer cancelamento."
             }
           },
           {
             "@type": "Question",
-            "name": "O que fazer quando a mala é extraviada?",
+            "name": "Quantas horas de atraso dão direito a escolher outro voo ou reembolso?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Registre o RIB no balcão da companhia ainda no aeroporto e guarde comprovantes. A empresa deve localizar a bagagem no prazo previsto e, não o fazendo, indenizar os prejuízos e os gastos com itens essenciais."
+              "text": "Mais de 4 horas. Antes disso, a companhia já deve oferecer alimentação quando a espera passa de 2 horas."
             }
           },
           {
             "@type": "Question",
-            "name": "Como funciona a resolução 400 da ANAC?",
+            "name": "A companhia alegou mau tempo. Tenho algum direito?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A Resolução ANAC 400/2016 define a proteção ao passageiro: assistência material em atrasos, regras de reacomodação e reembolso e compensação por preterição. Esses direitos se somam aos do Código de Defesa do Consumidor."
+              "text": "Sim. Alimentação, hotel em caso de pernoite, outro voo ou reembolso continuam devidos. A indenização, porém, pode ser afastada se ela provar que não tinha como evitar o dano."
             }
           },
           {
             "@type": "Question",
-            "name": "Posso ser indenizado por atraso de voo?",
+            "name": "O que fazer se a mala não chegou?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sim. Além da assistência material, atrasos longos e cancelamentos com prejuízo (perda de compromissos, diárias, conexões) podem gerar reembolso e indenização por danos morais e materiais."
+              "text": "Registre o RIB no balcão antes de sair do desembarque e guarde as notas do que precisou comprar. O prazo para devolver é de 7 dias em voo nacional e 21 em internacional."
             }
           },
           {
             "@type": "Question",
-            "name": "O que é preterição de embarque?",
+            "name": "Fui impedido de embarcar por overbooking. O que recebo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "É quando o passageiro com passagem e check-in é impedido de embarcar, geralmente por overbooking. Gera direito a reacomodação, reembolso e compensação financeira prevista na Resolução 400 da ANAC."
+              "text": "Compensação imediata de 250 DES em voo nacional ou 500 DES em internacional, além de outro voo ou reembolso, à sua escolha."
             }
           }
         ]
@@ -1042,7 +1042,7 @@
             "name": "Preciso de advogado para recorrer da sentença?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sim. No Juizado Especial Cível, o recurso contra a sentença exige advogado (art. 41, § 2º, da Lei 9.099/95). O prazo é de 10 dias a partir da ciência da sentença, por isso vale buscar orientação logo que ela sair."
+              "text": "Sim. No Juizado Especial Cível, o recurso contra a sentença exige advogado (art. 41, § 2º, da Lei 9.099/95). O prazo é de 10 dias úteis a partir da ciência da sentença, por isso vale buscar orientação logo que ela sair."
             }
           },
           {

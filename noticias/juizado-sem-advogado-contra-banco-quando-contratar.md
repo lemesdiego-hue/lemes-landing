@@ -102,7 +102,7 @@ Se você já tem processo no Juizado contra o banco e quer saber em que pé est�
 Sim. O advogado pode entrar em qualquer fase, juntando procuração aos autos. Quanto antes, maior a margem para corrigir rumos, mas os prazos que já passaram não voltam.
 
 **Perdi no Juizado. Posso recorrer sozinho?**
-Não. O art. 41, § 2º, da Lei 9.099/95 exige advogado no recurso. O prazo é de 10 dias.
+Não. O art. 41, § 2º, da Lei 9.099/95 exige advogado no recurso. O prazo é de 10 dias úteis.
 
 **Se eu recorrer e perder, pago alguma coisa?**
 Sim. No recurso, o recorrente vencido é condenado em custas e honorários advocatícios (art. 55 da Lei 9.099/95), salvo se tiver gratuidade de justiça.
