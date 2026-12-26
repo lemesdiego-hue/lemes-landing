@@ -358,6 +358,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
 .prose h3{font-size:var(--s1);margin-top:2rem;scroll-margin-top:6rem}.prose h2[id],#perguntas{scroll-margin-top:6rem}
 .prose .sec-cta{margin-top:1.4rem}.prose a.btn{color:#fff;text-decoration:none;overflow-wrap:normal}
 .prose{overflow-wrap:break-word}
+.prose .tbl{overflow-x:auto;margin-top:1.2rem}.prose .tbl table{width:100%;border-collapse:collapse;font-size:.98rem;overflow-wrap:normal}.prose .tbl th,.prose .tbl td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid rgba(0,0,0,.14);vertical-align:top}.prose .tbl td+td{white-space:nowrap}.prose .tbl th{font-weight:600;color:var(--ink)}
 @media(min-width:900px){
  .prose--split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
  .prose--split>h2{grid-column:1;margin-top:3rem;font-size:var(--s2)}
@@ -511,6 +512,13 @@ def prose_html(blocks):
             out.append(f"<p>{p}</p>")  # p pode conter <strong>/<a> intencionais
         if b.get("ul"):
             out.append("<ul>" + "".join(f"<li>{li}</li>" for li in b["ul"]) + "</ul>")
+        if b.get("table"):  # tabela da seção; "after" = parágrafos depois dela
+            t = b["table"]
+            head = "".join(f'<th scope="col">{esc(c)}</th>' for c in t["head"])
+            rows = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
+            out.append(f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+        for p in b.get("after", []):
+            out.append(f"<p>{p}</p>")
         if b.get("cta"):  # botão de WhatsApp da seção (rótulo, link, local p/ o evento whatsapp_click)
             label, url, loc = b["cta"]
             out.append(f'<p class="sec-cta"><a class="btn" href="{url}" target="_blank" rel="noopener" data-loc="{loc}">{ZAP_SVG} {esc(label)}</a></p>')
@@ -947,8 +955,8 @@ PAGES["divorcio"] = {
 
 PAGES["inventario"] = {
  "slug":"inventario",
- "title":"Quanto Custa Inventário em SP? Tabela OAB 2026 e Cartório",
- "meta":"Honorários de inventário em SP (tabela OAB/SP), ITCMD 4%, cartório e prazos no extrajudicial ou judicial. Fale direto com advogado no WhatsApp.",
+ "title":"Quanto um Advogado Cobra por Inventário? Tabela OAB/SP 2026",
+ "meta":"Tabela OAB/SP 2026: referência de 6% no inventário em cartório e 8% na Justiça. Veja o ITCMD, a escritura, os prazos e exemplos de custo em São Paulo.",
  "h1":"Advogado de Inventário em São Paulo",
  "hero_sub":"Precisa abrir o inventário e fazer a partilha dos bens? Explico custos, prazos e como funciona no cartório ou na Justiça, e cuido de todo o processo.",
  "hero_note":"Inventário no cartório · Partilha · Atendimento à família",
@@ -960,22 +968,27 @@ PAGES["inventario"] = {
   {"t":"Inventário extrajudicial","d":"No cartório, por escritura, quando todos estão de acordo. Com herdeiro menor ou testamento também é possível, cumpridos os requisitos do CNJ."},
   {"t":"Inventário judicial","d":"Necessário quando há desacordo entre os herdeiros ou quando faltam os requisitos para fazer no cartório."},
   {"t":"Partilha de bens","d":"Divisão de imóveis, contas, veículos e participações entre os herdeiros conforme a lei."},
-  {"t":"Custo e tabela OAB","d":"Entenda os honorários, o ITCMD e as taxas de cartório antes de começar."},
+  {"t":"Custo e tabela OAB","d":"Referência da OAB/SP, ITCMD de 4% e cartório: veja abaixo exemplos por valor do patrimônio."},
   {"t":"Prazo para abrir","d":"A lei prevê prazo para iniciar o inventário, com multa do ITCMD em caso de atraso em SP."},
   {"t":"Alvará judicial","d":"Para liberar valores urgentes (contas, FGTS, saldo) antes do fim do inventário."},
  ],
  "prose":[
-  {"h2":"Quanto custa um advogado para inventário?", "id":"custo",
-   "p":["O custo do inventário tem três componentes: os <strong>honorários do advogado</strong>, o imposto <strong>ITCMD</strong> (em São Paulo, em regra 4% sobre o valor dos bens) e as <strong>taxas de cartório</strong> (emolumentos). Os honorários costumam ser definidos como um percentual sobre o valor do espólio, com base em referências como a tabela da OAB/SP.",
-        "Como cada inventário envolve patrimônios diferentes, o ideal é uma estimativa personalizada. Envie a relação dos bens pelo WhatsApp que faço um cálculo aproximado para você.",
-        "Veja os valores de 2026 e um exemplo de conta em <a href=\"/noticias/quanto-custa-inventario-sao-paulo-2026/\">quanto custa um inventário em São Paulo</a>."]},
-  {"h2":"Qual a tabela OAB para inventário em SP",
-   "p":["A <strong>Tabela de Honorários da OAB/SP</strong> traz percentuais de referência para serviços advocatícios, inclusive inventário e partilha. Ela serve de parâmetro mínimo e orienta a contratação, mas o valor final é combinado entre as partes conforme a complexidade do caso. Explico esse ponto com transparência antes de iniciar."]},
+  {"h2":"Quanto um advogado cobra para fazer um inventário?", "id":"custo",
+   "p":["A tabela da OAB/SP de 2026 indica como referência <strong>6% no inventário em cartório</strong> e <strong>8% no inventário judicial sem briga</strong> entre os herdeiros. Havendo litígio, a referência é de 10%. O percentual é calculado sobre o valor total dos bens ou sobre a parte de cada herdeiro."],
+   "table":{"head":["Tipo de inventário","Referência","Valor mínimo"],
+    "rows":[["Em cartório (extrajudicial)","6%","R$ 4.344,80"],["Judicial, sem litígio","8%","R$ 6.082,72"],["Judicial, com litígio","10%","R$ 6.082,72"],["Inventário negativo (sem bens)","—","R$ 4.344,80"]]},
+   "after":["Fonte: <a href=\"https://www.oabsp.org.br/upload/365277433.pdf\" rel=\"noopener\" target=\"_blank\">Tabela de Honorários Advocatícios da OAB/SP, 2026</a>, itens 6.23 a 6.25. A tabela é uma referência, não um preço fixo, e não representa os honorários deste escritório. O valor é combinado em contrato, conforme os bens, a documentação e o acordo entre os herdeiros."]},
+  {"h2":"Quanto custa o inventário completo? Exemplos", "id":"exemplos",
+   "p":["Além do advogado, entram na conta o <strong>ITCMD</strong> (imposto de 4% em São Paulo) e a <strong>escritura</strong>. Os exemplos são de inventário em cartório na capital, com todos de acordo, sem cônjuge e sem isenção de imposto:"],
+   "table":{"head":["Valor dos bens","Total estimado","ITCMD (4%)","Escritura","Referência OAB/SP (6%)"],
+    "rows":[["R$ 300 mil","R$ 34.176,24","R$ 12.000,00","R$ 4.176,24","R$ 18.000,00"],["R$ 500 mil","R$ 55.427,43","R$ 20.000,00","R$ 5.427,43","R$ 30.000,00"],["R$ 1 milhão","R$ 106.026,36","R$ 40.000,00","R$ 6.026,36","R$ 60.000,00"]]},
+   "after":["Certidões e registro dos imóveis são pagos à parte. Se havia cônjuge com direito à metade dos bens, essa metade não é herança, e o imposto diminui.",
+        "Veja cada conta, as isenções e a taxa da Justiça em <a href=\"/noticias/quanto-custa-inventario-sao-paulo-2026/\">quanto custa um inventário em São Paulo</a>."]},
   {"h2":"Como funciona o inventário extrajudicial", "id":"extrajudicial",
    "p":["O inventário extrajudicial é feito por <strong>escritura pública em cartório</strong> e é possível quando <strong>todos os herdeiros estão de acordo</strong> com a partilha e há advogado acompanhando. Costuma ser o caminho mais rápido quando a documentação está completa.",
         "Desde a <strong>Resolução CNJ nº 571/2024</strong>, também pode ser feito no cartório com <strong>herdeiro menor ou incapaz</strong>, se a parte dele for paga em fração ideal de cada bem e o Ministério Público se manifestar a favor, e com <strong>testamento</strong>, se houver autorização do juiz em sentença definitiva. Havendo conflito, o inventário corre na Justiça."]},
   {"h2":"Qual o prazo para abrir inventário?", "id":"prazo",
-   "p":["Em São Paulo, o inventário deve ser <strong>aberto em até 60 dias</strong> contados do falecimento. O descumprimento gera <strong>multa sobre o ITCMD</strong>. Mesmo que a partilha demore, o importante é iniciar dentro do prazo para evitar o acréscimo."]},
+   "p":["Em São Paulo, o inventário deve ser <strong>aberto em até 60 dias</strong> contados do falecimento. O atraso gera <strong>multa de 10% sobre o ITCMD</strong>, que sobe para <strong>20%</strong> depois de 180 dias. Mesmo que a partilha demore, o importante é iniciar dentro do prazo para evitar o acréscimo."]},
  ],
  "steps_h2":"Como conduzo o inventário",
  "steps":[
@@ -985,10 +998,10 @@ PAGES["inventario"] = {
  ],
  "faq_h2":"Perguntas frequentes sobre inventário",
  "faqs":[
-  {"q":"Quanto custa um advogado para inventário?","a":["O custo reúne honorários do advogado (em geral um percentual sobre o valor dos bens, com base na tabela da OAB/SP), o ITCMD (em SP, em regra 4%) e as taxas de cartório. Envie a relação dos bens pelo WhatsApp para uma estimativa personalizada."]},
-  {"q":"Qual a tabela OAB para inventário em SP?","a":["A Tabela de Honorários da OAB/SP traz percentuais de referência para inventário e partilha. Ela serve de parâmetro, e o valor final é combinado conforme a complexidade do caso."]},
+  {"q":"Quanto um advogado cobra para fazer um inventário no cartório?","a":["A referência da tabela da OAB/SP de 2026 é de 6% sobre o valor dos bens ou sobre a parte de cada herdeiro, com mínimo de R$ 4.344,80. O valor final é combinado em contrato. Imposto, escritura e registro são pagos à parte."]},
+  {"q":"Qual a tabela OAB para inventário em SP?","a":["Em 2026, a referência é de 6% no inventário extrajudicial (mínimo de R$ 4.344,80), 8% no judicial sem litígio e 10% no judicial com litígio (mínimo de R$ 6.082,72 nos dois). O valor final é combinado em contrato, conforme a complexidade do caso."]},
   {"q":"Como funciona o inventário extrajudicial?","a":["É feito por escritura em cartório quando todos os herdeiros estão de acordo, com advogado acompanhando. Desde a Resolução CNJ nº 571/2024, também é possível com herdeiro menor ou incapaz (com manifestação favorável do Ministério Público) e com testamento (com autorização judicial definitiva). Havendo desacordo, o inventário corre na Justiça."]},
-  {"q":"Qual o prazo para abrir inventário?","a":["Em São Paulo, o prazo é de 60 dias a contar do falecimento. O atraso gera multa sobre o ITCMD, por isso é importante iniciar dentro do prazo mesmo que a partilha leve mais tempo."]},
+  {"q":"Qual o prazo para abrir inventário?","a":["Em São Paulo, o prazo é de 60 dias a contar do falecimento. O atraso gera multa de 10% sobre o ITCMD, ou de 20% depois de 180 dias, por isso é importante iniciar dentro do prazo mesmo que a partilha leve mais tempo."]},
   {"q":"É possível fazer inventário sem ir ao cartório?","a":["No inventário extrajudicial é necessário lavrar a escritura em cartório, mas grande parte do trabalho (documentos, cálculos e negociação) é conduzida pelo advogado, com pouca exigência de deslocamento dos herdeiros."]},
  ],
  "band_h2":"Estime o custo do seu inventário",

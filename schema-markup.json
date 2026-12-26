@@ -282,7 +282,7 @@
         "@type": "LegalService",
         "@id": "https://lemesadvogados.com/inventario/#legalservice",
         "name": "Lemes Sociedade Individual de Advogados",
-        "description": "Honorários de inventário em SP (tabela OAB/SP), ITCMD 4%, cartório e prazos no extrajudicial ou judicial. Fale direto com advogado no WhatsApp.",
+        "description": "Tabela OAB/SP 2026: referência de 6% no inventário em cartório e 8% na Justiça. Veja o ITCMD, a escritura, os prazos e exemplos de custo em São Paulo.",
         "url": "https://lemesadvogados.com/inventario/",
         "telephone": "+55-11-99515-5021",
         "email": "diego@lemesadvogados.com",
@@ -326,10 +326,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Quanto custa um advogado para inventário?",
+            "name": "Quanto um advogado cobra para fazer um inventário no cartório?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "O custo reúne honorários do advogado (em geral um percentual sobre o valor dos bens, com base na tabela da OAB/SP), o ITCMD (em SP, em regra 4%) e as taxas de cartório. Envie a relação dos bens pelo WhatsApp para uma estimativa personalizada."
+              "text": "A referência da tabela da OAB/SP de 2026 é de 6% sobre o valor dos bens ou sobre a parte de cada herdeiro, com mínimo de R$ 4.344,80. O valor final é combinado em contrato. Imposto, escritura e registro são pagos à parte."
             }
           },
           {
@@ -337,7 +337,7 @@
             "name": "Qual a tabela OAB para inventário em SP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A Tabela de Honorários da OAB/SP traz percentuais de referência para inventário e partilha. Ela serve de parâmetro, e o valor final é combinado conforme a complexidade do caso."
+              "text": "Em 2026, a referência é de 6% no inventário extrajudicial (mínimo de R$ 4.344,80), 8% no judicial sem litígio e 10% no judicial com litígio (mínimo de R$ 6.082,72 nos dois). O valor final é combinado em contrato, conforme a complexidade do caso."
             }
           },
           {
@@ -353,7 +353,7 @@
             "name": "Qual o prazo para abrir inventário?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Em São Paulo, o prazo é de 60 dias a contar do falecimento. O atraso gera multa sobre o ITCMD, por isso é importante iniciar dentro do prazo mesmo que a partilha leve mais tempo."
+              "text": "Em São Paulo, o prazo é de 60 dias a contar do falecimento. O atraso gera multa de 10% sobre o ITCMD, ou de 20% depois de 180 dias, por isso é importante iniciar dentro do prazo mesmo que a partilha leve mais tempo."
             }
           },
           {
