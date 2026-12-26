@@ -1,16 +1,19 @@
 ---
 title: "Cartão de crédito consignado (RMC/RCC) no benefício do INSS: como cancelar e pedir devolução"
 date: "2026-11-17"
+updated: "2026-12-26"
 author: "Lemes Advogados"
 category: "Direito do Consumidor"
 seo_title: "Cartão consignado RMC/RCC no INSS: cancelar e reaver"
-description: "Desconto de cartão consignado (RMC ou RCC) no seu benefício do INSS? Entenda o que é, como pedir o cancelamento e quando cabe pedir a devolução no Juizado."
+description: "Cartão consignado (RMC/RCC) no INSS: como cancelar, quando pedir devolução e o que muda com a suspensão dos processos pelo STJ."
 tags: ["Cartão Consignado", "RMC", "RCC", "INSS", "Aposentado", "Juizado Especial Cível", "Direito do Consumidor"]
 ---
 
 Muitos aposentados e pensionistas do INSS procuram o banco para fazer um empréstimo consignado comum e, meses ou anos depois, descobrem que contrataram outra coisa: um **cartão de crédito consignado**. No extrato do benefício aparece um desconto fixo todo mês, a dívida não diminui como a de um empréstimo normal e, às vezes, a pessoa nem recebeu ou usou cartão algum.
 
 Neste artigo explicamos o que são a RMC e a RCC, por que esse desconto pode parecer "eterno", como pedir o cancelamento e em que situações é possível discutir a devolução dos valores no Juizado Especial Cível (JEC).
+
+**Atenção:** o STJ suspendeu em todo o país os processos que discutem a validade desses contratos, até definir uma regra única (Tema 1.414). Explicamos no item VI o que fica parado e o que ainda pode ser feito.
 
 ---
 
@@ -77,7 +80,30 @@ Na prática, o cálculo é a parte que mais pesa: é preciso comparar o que foi 
 
 ---
 
-## VI — Documentos para separar
+## VI — O que muda com a suspensão do STJ (Tema 1.414)
+
+Em 8 de abril de 2026, a Segunda Seção do STJ confirmou a suspensão, em todo o país, dos processos que tratam da mesma questão do [Tema Repetitivo 1.414](https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1414&cod_tema_final=1414). Ficaram de fora os cumprimentos de sentença, que é a fase de cobrar uma decisão já obtida.
+
+O tribunal vai decidir:
+
+- se existe prazo de quatro anos para pedir a anulação do contrato, e a partir de quando ele conta;
+- quais critérios definem se o contrato é válido, em especial a informação dada ao consumidor e a dívida que se prolonga sem fim;
+- o que acontece quando há vício: desfazer o contrato, convertê-lo em empréstimo consignado ou rever cláusulas, e se o dano moral é presumido.
+
+Em 26 de dezembro de 2026, data desta atualização, ainda não havia decisão.
+
+**O que isso significa na prática:**
+
+- **Ação que discute se o contrato é válido** tende a ficar parada até o julgamento, mesmo que seja proposta agora.
+- **Quem nunca contratou** pode pedir ao juiz que o processo continue, porque a discussão é outra. Os tribunais ainda divergem sobre isso.
+- **Pedido urgente para parar os descontos** pode ser analisado durante a suspensão (**art. 314 do CPC**). O juiz só concede se houver prova suficiente e risco de dano, e a demora em procurar a Justiça costuma pesar contra.
+- **Cancelamento no banco, reclamação no consumidor.gov.br e pedido de documentos** não dependem do STJ e podem ser feitos normalmente.
+
+A suspensão vale para os processos, e não necessariamente para o prazo de quem ainda não entrou com ação. Como esse prazo é um dos pontos em julgamento, convém avaliar o contrato e a data da contratação em vez de simplesmente esperar.
+
+---
+
+## VII — Documentos para separar
 
 - extratos de pagamento do benefício (Meu INSS), desde o primeiro desconto;
 - extratos bancários do período da contratação, mostrando o valor que caiu na conta;
@@ -91,7 +117,10 @@ Para entender o seu contrato, [fale com um advogado pelo WhatsApp](https://wa.me
 
 ---
 
-## VII — Perguntas frequentes
+## VIII — Perguntas frequentes
+
+**Meu processo sobre cartão consignado foi suspenso. O que acontece agora?**
+Ele aguarda a decisão do STJ no Tema 1.414 e depois volta a andar, seguindo a regra que for definida. Nesse período ainda é possível pedir medidas urgentes e, se o caso for de contratação que nunca existiu, pedir que o processo continue.
 
 **Nunca usei o cartão. Mesmo assim o desconto é válido?**
 O fato de não ter usado o cartão para compras é um indício relevante de que a pessoa queria um empréstimo, e não um cartão. Mas a conclusão depende do contrato e das informações que o banco deu na contratação.

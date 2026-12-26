@@ -274,6 +274,7 @@ async function main() {
       slug,
       title,
       date,
+      updated: metadata.updated || date,
       category,
       summary,
       image: metadata.image || '',
@@ -336,7 +337,7 @@ async function main() {
         <p class="eyebrow" style="margin-bottom: 0.5rem;">Decisões & Notícias · ${post.category}</p>
         <h1 style="font-size: var(--s3); margin-bottom: 1.5rem; text-transform: none; line-height: 1.1;">${post.title}</h1>
         <div style="font-family: var(--mono); font-size: var(--s-1); color: var(--muted); margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem;">
-          Por <a href="/${constants.PERFIL_SLUG}/" rel="author" style="color: var(--gold-ink); font-weight: 600;">${constants.NAP.lawyer}</a>, ${constants.NAP.oab} · Publicado em ${formattedDate}
+          Por <a href="/${constants.PERFIL_SLUG}/" rel="author" style="color: var(--gold-ink); font-weight: 600;">${constants.NAP.lawyer}</a>, ${constants.NAP.oab} · Publicado em ${formattedDate}${post.updated !== post.date ? ` · Atualizado em ${formatBrazilianDate(post.updated)}` : ''}
         </div>
         ${post.image ? `<img src="${post.image}" alt="${post.title}" width="1200" height="630" style="width:100%;height:auto;border-radius:var(--radius);margin-bottom:2.5rem;">` : ''}
         <article class="prose" style="font-size: var(--s0); line-height: 1.7; font-family: var(--body);">
@@ -361,7 +362,7 @@ async function main() {
       headline: post.title,
       description: cortarMeta(post.summary),
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.updated,
       inLanguage: 'pt-BR',
       articleSection: post.category,
       ...(post.tags.length ? { keywords: post.tags.join(', ') } : {}),
@@ -506,7 +507,7 @@ async function main() {
     
     // Posts
     for (const post of posts) {
-      newsUrls += `  <url>\n    <loc>${constants.LANDING}/noticias/${post.slug}/</loc>\n    <lastmod>${post.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
+      newsUrls += `  <url>\n    <loc>${constants.LANDING}/noticias/${post.slug}/</loc>\n    <lastmod>${post.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
     }
 
     if (sitemapContent.includes('</urlset>')) {
