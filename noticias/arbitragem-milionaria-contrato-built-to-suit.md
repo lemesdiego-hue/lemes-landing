@@ -5,7 +5,6 @@ date: "2024-01-26"
 description: "Lemes Advogados atua em caso de grande repercussão envolvendo disputa contratual e milionária multa por rescisão antecipada de contrato built-to-suit."
 author: "Lemes Advogados"
 tags: ["Direito Civil", "Contratos", "Built To Suit", "Arbitragem", "CRI", "Lemes Advogados"]
-image: "/images/blog/arbitragem-built-to-suit.jpg"
 ---
 
 Em um cenário complexo do direito contratual, o escritório Lemes Advogados tem se destacado na defesa de uma locadora de imóvel em um importante processo de arbitragem. O caso envolve uma grande empresa do setor de educação, que encerrou antecipadamente um contrato de locação do tipo _Built to Suit_ (BTS), gerando uma disputa milionária e impactando diversos investidores.
