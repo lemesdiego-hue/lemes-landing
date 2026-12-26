@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 
 // Carregar constantes estruturais do build.py via Python para garantir sincronia absoluta
 function getSiteConstants() {
-  const pythonCmd = `import sys; sys.path.append('${__dirname}'); import build, json; print(json.dumps({'NAP': build.NAP, 'WHATS': build.WHATS, 'LANDING': build.LANDING, 'PRACTICES': build.PRACTICES, 'CSS': build.CSS, 'JS': build.JS, 'ZAP_SVG': build.ZAP_SVG, 'FONTS': build.FONTS}))`;
+  const pythonCmd = `import sys; sys.path.append('${__dirname}'); import build, json; print(json.dumps({'NAP': build.NAP, 'WHATS': build.WHATS, 'LANDING': build.LANDING, 'PRACTICES': build.PRACTICES, 'CSS': build.CSS, 'JS': build.JS, 'ZAP_SVG': build.ZAP_SVG, 'FONTS': build.FONTS, 'BIO': build.BIO, 'PERFIL': build.PERFIL, 'PERFIL_SLUG': build.PERFIL_SLUG, 'PERSON': build._person()}))`;
   try {
     const stdout = execSync(`python3 -c "${pythonCmd}"`, { encoding: 'utf8' });
     return JSON.parse(stdout);
@@ -278,6 +278,7 @@ async function main() {
       summary,
       image: metadata.image || '',
       seoTitle: metadata.seo_title || '',
+      noPerfil: metadata.perfil !== 'nao',
       tags: Array.isArray(metadata.tags) ? metadata.tags : [],
       bodyMarkdown: body
     });
@@ -335,7 +336,7 @@ async function main() {
         <p class="eyebrow" style="margin-bottom: 0.5rem;">Decisões & Notícias · ${post.category}</p>
         <h1 style="font-size: var(--s3); margin-bottom: 1.5rem; text-transform: none; line-height: 1.1;">${post.title}</h1>
         <div style="font-family: var(--mono); font-size: var(--s-1); color: var(--muted); margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem;">
-          Publicado em ${formattedDate}
+          Por <a href="/${constants.PERFIL_SLUG}/" rel="author" style="color: var(--gold-ink); font-weight: 600;">${constants.NAP.lawyer}</a>, ${constants.NAP.oab} · Publicado em ${formattedDate}
         </div>
         ${post.image ? `<img src="${post.image}" alt="${post.title}" width="1200" height="630" style="width:100%;height:auto;border-radius:var(--radius);margin-bottom:2.5rem;">` : ''}
         <article class="prose" style="font-size: var(--s0); line-height: 1.7; font-family: var(--body);">
@@ -372,7 +373,7 @@ async function main() {
         name: constants.NAP.lawyer,
         jobTitle: 'Advogado',
         identifier: constants.NAP.oab,
-        url: `${constants.LANDING}/`
+        url: constants.PERFIL
       },
       publisher: { '@type': 'LegalService', name: 'Lemes Advogados', url: `${constants.LANDING}/`, logo: `${constants.LANDING}/assets/logo-claro.png` }
     };
@@ -420,7 +421,7 @@ async function main() {
           <a href="/noticias/${post.slug}/" style="text-decoration: none; color: inherit;">${post.title}</a>
         </h2>
         <p style="color: var(--ink2); font-size: var(--s0); line-height: 1.6; margin-bottom: 1.2rem; max-width: 75ch;">${post.summary}</p>
-        <a href="/noticias/${post.slug}/" style="font-family: var(--mono); font-size: var(--s-1); font-weight: 700; text-decoration: none; color: var(--gold-ink);">Ler decisão completa &rarr;</a>
+        <a href="/noticias/${post.slug}/" style="font-family: var(--mono); font-size: var(--s-1); font-weight: 700; text-decoration: none; color: var(--gold-ink);">Ler artigo &rarr;</a>
       </div>
     `;
   }).join('\n');
@@ -429,7 +430,7 @@ async function main() {
     <section class="section wrap" style="max-width: 850px; margin-inline: auto; padding-top: 2rem;">
       <p class="eyebrow" style="margin-bottom: 0.5rem;">Informativo</p>
       <h1 style="font-size: var(--s4); margin-bottom: 1rem; line-height: 1.05;">NOTÍCIAS & DECISÕES</h1>
-      <p class="lead" style="margin-bottom: 4rem;">Acompanhe vitórias judiciais reais obtidas pelo nosso escritório, novidades legislativas e esclarecimentos importantes sobre os seus direitos.</p>
+      <p class="lead" style="margin-bottom: 4rem;">Artigos e esclarecimentos sobre direitos do consumidor, família, inventário, trabalho, imóveis e bancos, assinados por <a href="/${constants.PERFIL_SLUG}/">${constants.NAP.lawyer}</a>.</p>
       
       <div>
         ${listHtml || '<p style="color: var(--muted);">Nenhuma publicação cadastrada até o momento.</p>'}
@@ -448,6 +449,48 @@ async function main() {
 
   await fs.writeFile(path.join(distNoticiasDir, 'index.html'), indexPageHtml, 'utf8');
   console.log(`✅ Índice do Blog compilado em: dist/noticias/index.html`);
+
+  // 2b. PERFIL DO ADVOGADO (/diego-henrique-lemes/): lista sozinho os artigos do blog.
+  // Artigo com `perfil: "nao"` no frontmatter fica fora da lista.
+  const doPerfil = posts.filter(p => p.noPerfil);
+  const grupos = new Map();
+  for (const p of doPerfil) grupos.set(p.category, [...(grupos.get(p.category) || []), p]);
+  const artigosHtml = [...grupos].map(([cat, ps]) => `<h3>${cat}</h3><ul>${ps.map(p => `<li><a href="/noticias/${p.slug}/">${p.title}</a></li>`).join('')}</ul>`).join('\n');
+  const areasHtml = constants.PRACTICES.map(([sl, l]) => `<a href="/${sl}/">${l}</a>`).join(', ');
+  const N = constants.NAP;
+  const perfilHtml = `
+    <section class="section wrap" style="max-width: 850px; margin-inline: auto; padding-top: 2rem;">
+      <p class="eyebrow">Perfil profissional</p>
+      <h1 style="font-size: var(--s3); margin-block: .5rem 1.5rem; line-height: 1.1;">${N.lawyer}</h1>
+      <img src="/assets/diego-lemes-advogado-360.webp" alt="${N.lawyer}, advogado em São Paulo" width="360" height="360" style="width: 200px; height: auto; border-radius: var(--radius); margin-bottom: 1.5rem;">
+      <div class="prose">
+        <p><strong>${N.lawyer}</strong> é advogado em São Paulo, inscrito na ${N.oab}, e fundador da <a href="/">${N.name}</a> (Lemes Advogados), com escritório em ${N.district}.</p>
+        <h2>Formação e trajetória</h2>
+        <p>${constants.BIO}</p>
+        <h2>Áreas de atuação</h2>
+        <p>${areasHtml}.</p>
+        <h2>Dados profissionais</h2>
+        <ul>
+          <li>Inscrição: ${N.oab}, que pode ser conferida no <a href="https://cna.oab.org.br/" target="_blank" rel="noopener">Cadastro Nacional dos Advogados</a></li>
+          <li>Escritório: ${N.name}, CNPJ ${N.cnpj}</li>
+          <li>Endereço: ${N.street}, ${N.district}, ${N.city}/${N.region}, CEP ${N.cep}</li>
+          <li>Contato: ${N.phone_display} e <a href="mailto:${N.email}">${N.email}</a></li>
+          <li><a href="${constants.PERSON.sameAs[0]}" target="_blank" rel="noopener me">LinkedIn</a></li>
+        </ul>
+        <h2>Artigos publicados</h2>
+        ${artigosHtml}
+      </div>
+    </section>`;
+  const perfilLd = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'ProfilePage', '@id': `${constants.PERFIL}#pagina`, url: constants.PERFIL, inLanguage: 'pt-BR', name: `${N.lawyer}, advogado`, mainEntity: { '@id': constants.PERSON['@id'] } },
+    { ...constants.PERSON, worksFor: { '@type': 'LegalService', '@id': `${constants.LANDING}/#escritorio`, name: N.name, url: `${constants.LANDING}/` } }
+  ] };
+  await fs.mkdir(path.join(distDir, constants.PERFIL_SLUG), { recursive: true });
+  await fs.writeFile(path.join(distDir, constants.PERFIL_SLUG, 'index.html'), getHtmlTemplate(
+    `${N.lawyer} | Advogado ${N.oab}`,
+    `Perfil de ${N.lawyer}, advogado em São Paulo (${N.oab}): formação, áreas de atuação, dados do escritório e artigos publicados.`,
+    constants.PERFIL, perfilHtml, constants, { ogType: 'profile', jsonLd: perfilLd }), 'utf8');
+  console.log(`✅ Perfil compilado com ${doPerfil.length} artigos`);
 
   // 3. ATUALIZAR O SITEMAP.XML PARA INCLUIR AS NOTÍCIAS
   try {

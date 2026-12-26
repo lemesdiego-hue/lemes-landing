@@ -1,4 +1,5 @@
 ---
+perfil: "nao"
 title: "Justiça Confirma 'Cram Down' e Salva Rede de Farmácias"
 date: "2021-04-05"
 description: "Saiba como a Justiça de SP confirmou a homologação de um plano de recuperação judicial via 'cram down', protegendo uma rede de farmácias contra votos abusivos de credores."

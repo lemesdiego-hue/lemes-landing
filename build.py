@@ -61,10 +61,12 @@ FOUNDED = "2016"
 # Trajetória (texto aprovado pelo Diego em 21/10/2026 — sem citar a graduação)
 BIO = ("Antes de fundar o escritório, em 2016, foi gestor de departamentos jurídicos de grandes empresas, "
        "onde coordenou casos em diversas áreas do direito. É especialista em Contratos Internacionais pela PUC-SP "
-       "e tem MBA em Direito Tributário pela FGV.")
+       "e em Mercado de Capitais pela FGV, onde também fez MBA em Direito Tributário.")
 PHOTO = "/assets/diego-lemes-advogado-360.webp"
 LOGO = "/assets/logo-claro.png"
 SAME_AS = ["https://www.linkedin.com/in/diego-henrique-lemes-8882b0/", "https://www.instagram.com/lemesadvsp/"]
+PERFIL_SLUG = "diego-henrique-lemes"
+PERFIL = f"{LANDING}/{PERFIL_SLUG}/"
 NAV_HOME = ('<a href="#areas">Áreas</a><a href="#como">Como funciona</a><a href="#sobre">O escritório</a>'
             '<a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>')
 NAV_AREA = ('<a href="/">Início</a><a href="/#areas">Áreas</a><a href="#sobre">O advogado</a>'
@@ -99,18 +101,18 @@ AREA_LINES = {
 }
 
 HOME = {
-    "title": "Advogado em São Paulo | Lemes Advogados",
-    "meta": "Advogado em São Paulo, em Perdizes. Trabalhista, Cível, Família, Divórcio, Inventário, Previdenciário e Aéreo. Primeira conversa gratuita pelo WhatsApp.",
+    "title": "Lemes Advogados | Advogado em São Paulo, Perdizes",
+    "meta": "Advogado em São Paulo, em Perdizes. Trabalhista, Cível, Família, Divórcio, Inventário, Previdenciário e Aéreo. Fale pelo WhatsApp.",
     "hero_areas": ["trabalhista", "divorcio", "inventario", "civel", "previdenciario", "aereo"],
     "pillars": [
-        ("Você fala com o advogado", "Quem ouve o seu caso no primeiro contato é quem vai cuidar dele, do início ao fim."),
+        ("Um advogado responsável", "O mesmo advogado analisa o seu caso, assina as peças e acompanha o processo do início ao fim."),
         ("Linguagem clara", "Explicação sem juridiquês: o que você pode buscar, quanto tempo costuma levar e quais documentos separar."),
         ("Tudo pelo celular", "Contrato e procuração assinados no celular. Se preferir, o escritório fica em Perdizes."),
     ],
     "prose": [
         {"h2": "Advogado em São Paulo com atendimento direto", "p": [
-            "A <strong>Lemes Sociedade Individual de Advogados</strong> atua em São Paulo com foco em resolver o seu caso de forma clara e próxima. O atendimento é conduzido pelo próprio advogado, <strong>Diego Henrique Lemes (OAB/SP 255.888)</strong>, do primeiro contato ao desfecho, sem intermediários e sem juridiquês.",
-            "O escritório fica em <strong>Perdizes, São Paulo</strong>, e atende clientes de toda a cidade e do estado. A primeira conversa é <strong>gratuita</strong> e começa pelo WhatsApp: você explica a situação do seu jeito e recebe uma orientação honesta sobre o que dá para fazer."]},
+            "A <strong>Lemes Sociedade Individual de Advogados</strong> atua em São Paulo com foco em resolver o seu caso de forma clara e próxima. O atendimento é conduzido pelo próprio advogado, <strong>Diego Henrique Lemes (OAB/SP 255.888)</strong>. É ele quem define a estratégia, revisa as peças e responde pelo processo, com explicações sem juridiquês.",
+            "O escritório fica em <strong>Perdizes, São Paulo</strong>, e atende clientes de toda a cidade e do estado. A conversa começa pelo WhatsApp: você explica a situação do seu jeito, e o caso segue para a análise do advogado."]},
         {"h2": "Como saber qual é o seu caso", "p": [
             "Se você foi demitido ou tem horas extras não pagas, comece pelo <a href=\"/trabalhista/\">Direito Trabalhista</a>. Para separação, guarda e partilha, veja <a href=\"/divorcio/\">Divórcio</a> e <a href=\"/familia/\">Família</a>. Após o falecimento de um familiar, o <a href=\"/inventario/\">Inventário</a>. Contratos, consumidor e cobranças ficam no <a href=\"/civel/\">Cível</a>. Golpe do Pix, consignado que você não fez, nome negativado ou processo contra banco no Juizado, no <a href=\"/bancario/\">Direito Bancário</a>; problemas com compra, financiamento ou transferência de carro e moto, em <a href=\"/veiculos/\">Veículos</a>; imóveis, no <a href=\"/imobiliario/\">Imobiliário</a>. Aposentadoria e benefícios negados pelo INSS, no <a href=\"/previdenciario/\">Previdenciário</a>. Problemas em voos, no <a href=\"/aereo/\">Direito Aéreo</a>. Para empresas, o <a href=\"/empresarial/\">Empresarial</a>. Na dúvida, é só mandar uma mensagem que eu indico o caminho certo."]},
     ],
@@ -120,10 +122,10 @@ HOME = {
         {"t": "Seguimos juntos", "d": "Acordo ou ação: você acompanha cada etapa diretamente comigo."},
     ],
     "faqs": [
-        {"q": "A primeira conversa é gratuita?", "a": ["Sim. Você explica a situação pelo WhatsApp e recebe uma orientação inicial, sem compromisso."]},
+        {"q": "Quem é o advogado responsável?", "a": ["Diego Henrique Lemes, inscrito na OAB/SP sob o nº 255.888, fundador da Lemes Sociedade Individual de Advogados. Veja o <a href=\"/diego-henrique-lemes/\">perfil profissional e os artigos</a>."]},
         {"q": "Quais áreas o escritório atende?", "a": ["Trabalhista, Cível, Bancário, Veículos, Divórcio, Família, Inventário, Imobiliário, Previdenciário, Direito Aéreo e Empresarial. Cada área tem uma página própria com direitos, prazos e documentos."]},
         {"q": "Preciso ir ao escritório?", "a": ["Não. Contrato e procuração são assinados pelo celular, e os processos tramitam de forma digital. Se preferir, o escritório fica na Rua Coronel Melo de Oliveira, 557, em Perdizes, São Paulo/SP."]},
-        {"q": "Como falo com o advogado?", "a": ["Pelo WhatsApp (11) 99515-5021 ou pelo e-mail diego@lemesadvogados.com. Quem atende é o próprio Diego Henrique Lemes, OAB/SP 255.888."]},
+        {"q": "Como falo com o advogado?", "a": ["Pelo WhatsApp (11) 99515-5021 ou pelo e-mail diego@lemesadvogados.com. O primeiro atendimento pode ser feito por assistente virtual; a análise do caso é do advogado Diego Henrique Lemes, OAB/SP 255.888."]},
     ],
 }
 
@@ -133,10 +135,10 @@ HOME_BODY = r"""$header
  <!-- HERO -->
  <section class="hero wrap g3" aria-labelledby="h1">
   <div class="c12">
-   <h1 id="h1"><span class="eyebrow">Advogado em São Paulo<span class="hide-sm">&nbsp;· Perdizes</span></span> <span class="h1-main">Seu caso conduzido por quem atende você, <em>do começo ao fim.</em></span></h1>
+   <h1 id="h1"><span class="eyebrow">Advogado em São Paulo<span class="hide-sm">&nbsp;· Perdizes</span></span> <span class="h1-main">Seu caso conduzido pelo mesmo advogado, <em>do começo ao fim.</em></span></h1>
    <p class="lead">Uma orientação clara, em linguagem simples, para você decidir com calma o próximo passo.</p>
    <div class="cta">
-    <a class="btn" href="$whats" target="_blank" rel="noopener">$zap Primeira conversa gratuita</a>
+    <a class="btn" href="$whats" target="_blank" rel="noopener">$zap Falar pelo WhatsApp</a>
     <a class="btn btn--ghost" href="#como">Como funciona</a>
    </div>
    <div class="sig"><img src="/assets/diego-lemes-advogado-120.webp" alt="" width="120" height="120"><span><b>$lawyer</b><span>Advogado · $oab</span></span></div>
@@ -189,7 +191,7 @@ $about
  <!-- FAIXA CTA -->
  <section class="section band">
   <div class="wrap g3 band__in">
-   <div class="c12"><h2>Conte o que aconteceu.</h2><p>A primeira conversa é gratuita e sem compromisso.</p></div>
+   <div class="c12"><h2>Conte o que aconteceu.</h2><p>Explique a situação pelo WhatsApp e separe os documentos que tiver.</p></div>
    <div class="c3 band__cta"><a class="btn btn--lite" href="$whats" target="_blank" rel="noopener">$zap Falar no WhatsApp</a></div>
   </div>
  </section>
@@ -201,13 +203,14 @@ $contact
 """
 
 def _person():
-    return {"@type": "Person", "@id": f"{LANDING}/#diego", "name": NAP["lawyer"], "jobTitle": "Advogado",
+    return {"@type": "Person", "@id": f"{LANDING}/#diego", "name": NAP["lawyer"], "alternateName": "Diego Lemes",
+            "url": PERFIL, "jobTitle": "Advogado",
             "identifier": NAP["oab"], "image": LANDING + PHOTO, "description": BIO, "sameAs": SAME_AS[:1],
             "worksFor": {"@id": f"{LANDING}/#escritorio"}}
 
 def schema_home():
     org = {
-        "@type": "LegalService", "@id": f"{LANDING}/#escritorio", "name": NAP["name"], "alternateName": NAP["short"],
+        "@type": "LegalService", "@id": f"{LANDING}/#escritorio", "name": NAP["name"], "alternateName": [NAP["short"], "Lemes Advocacia"], "taxID": NAP["cnpj"],
         "url": f"{LANDING}/", "logo": LANDING + LOGO, "image": LANDING + "/assets/og-lemes-advogados.jpg",
         "description": HOME["meta"], "telephone": "+55-11-99515-5021", "email": NAP["email"], "priceRange": "$$",
         "foundingDate": FOUNDED, "openingHours": "Mo-Fr 09:00-18:00",
@@ -529,7 +532,7 @@ def faq_html(faqs):
 
 def footer_links():
     links = "".join(f'<a href="/{slug}/">{label}</a>' for slug, label in PRACTICES)
-    return links + '<a href="/noticias/" style="font-weight: bold;">Notícias & Decisões</a>'
+    return links + f'<a href="/{PERFIL_SLUG}/">Diego Henrique Lemes</a>' + '<a href="/noticias/" style="font-weight: bold;">Notícias & Decisões</a>'
 
 def schema_for(page):
     legal = {
@@ -645,11 +648,11 @@ ABOUT = r"""<section class="section white" id="sobre">
   <div class="c1"><img class="about__photo" src="/assets/diego-lemes-advogado-360.webp" alt="Diego Henrique Lemes, advogado em São Paulo" width="360" height="360" decoding="async"></div>
   <div class="c23">
    <p class="eyebrow">$about_eyebrow</p>
-   <p class="about__quote">“Quem conversa com você no primeiro dia é quem assina as peças e acompanha o processo até o fim.”</p>
+   <p class="about__quote">“O advogado que analisa o seu caso é quem assina as peças e acompanha o processo até o fim.”</p>
    <p class="about__name">$lawyer <span>· $oab</span></p>
    <p class="txt">$bio</p>
    $about_extra
-   <div class="links"><a href="https://www.instagram.com/lemesadvsp/" target="_blank" rel="noopener">Instagram @lemesadvsp</a><a href="https://www.linkedin.com/in/diego-henrique-lemes-8882b0/" target="_blank" rel="noopener">LinkedIn</a></div>
+   <div class="links"><a href="/diego-henrique-lemes/">Perfil e artigos</a><a href="https://www.instagram.com/lemesadvsp/" target="_blank" rel="noopener">Instagram @lemesadvsp</a><a href="https://www.linkedin.com/in/diego-henrique-lemes-8882b0/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
  </div>
 </section>
@@ -733,7 +736,7 @@ AREA_BODY = r"""$header
   </div>
   <div class="c3 hero__side">
    <div class="sig"><img src="/assets/diego-lemes-advogado-120.webp" alt="" width="120" height="120"><span><b>$lawyer</b><span>Advogado · $oab</span></span></div>
-   <p class="hero__side-txt">Atendimento direto com o advogado, do primeiro contato ao fim. Escritório em $district, $city.</p>
+   <p class="hero__side-txt">O mesmo advogado responde pelo caso do início ao fim. Escritório em $district, $city.</p>
   </div>
  </section>
 </div>
@@ -820,7 +823,7 @@ PAGES["trabalhista"] = {
         "Além disso, surge o direito de <strong>sacar o FGTS</strong> e, conforme o tempo de trabalho, de receber o <strong>seguro-desemprego</strong>. Se alguma dessas parcelas não foi paga ou veio com valor menor, é possível cobrar a diferença."]},
   {"h2":"Como calcular a rescisão trabalhista",
    "p":["O valor da rescisão soma as verbas acima e varia conforme o <strong>salário</strong>, o <strong>tempo de casa</strong> e o <strong>motivo da saída</strong> (demissão sem justa causa, pedido de demissão, acordo ou justa causa). Cada motivo libera um conjunto diferente de direitos.",
-        "Por isso, antes de assinar o acerto, vale conferir os cálculos. Posso fazer essa conferência para você gratuitamente: basta enviar o contracheque e a data de admissão e saída pelo WhatsApp."]},
+        "Por isso, antes de assinar o acerto, vale conferir os cálculos. Para pedir a conferência, envie o contracheque e a data de admissão e saída pelo WhatsApp."]},
   {"h2":"O que é rescisão indireta e quando cabe",
    "p":["A rescisão indireta é a “justa causa do empregador”: prevista no art. 483 da CLT, ocorre quando a empresa comete faltas graves, como <strong>atraso reiterado de salário</strong>, <strong>exigência de tarefas fora do contrato</strong>, <strong>assédio</strong> ou <strong>ambiente de risco</strong>. Reconhecida na Justiça, o trabalhador sai com os mesmos direitos de uma demissão sem justa causa, mesmo tendo tomado a iniciativa de encerrar o vínculo."]},
   {"h2":"Em quanto tempo preciso entrar com ação trabalhista?",
@@ -837,10 +840,10 @@ PAGES["trabalhista"] = {
   {"q":"Fui demitido sem justa causa, quais são meus direitos?","a":["Você tem direito a saldo de salário, aviso prévio, 13º proporcional, férias vencidas e proporcionais com 1/3 e multa de 40% do FGTS, além de poder sacar o FGTS e receber o seguro-desemprego conforme o tempo trabalhado.","Se alguma verba não foi paga corretamente, é possível cobrar a diferença na Justiça do Trabalho."]},
   {"q":"Como funciona a rescisão indireta?","a":["É quando o empregador comete falta grave (salário atrasado, assédio, desvio de função, ambiente de risco). Com base no art. 483 da CLT, o trabalhador pede o reconhecimento na Justiça e, se aceito, sai com os mesmos direitos da demissão sem justa causa."]},
   {"q":"Posso reclamar horas extras não pagas?","a":["Sim. Horas trabalhadas além da jornada, intervalos suprimidos e banco de horas irregular devem ser pagos com adicional de, no mínimo, 50%. Cartões de ponto, escalas e mensagens ajudam a comprovar."]},
-  {"q":"Como calcular minha rescisão trabalhista?","a":["O cálculo soma saldo de salário, aviso prévio, 13º e férias proporcionais com 1/3 e a multa de 40% do FGTS, variando conforme salário, tempo de casa e motivo da saída. Posso fazer esse cálculo gratuitamente pelo WhatsApp com base no seu contracheque."]},
+  {"q":"Como calcular minha rescisão trabalhista?","a":["O cálculo soma saldo de salário, aviso prévio, 13º e férias proporcionais com 1/3 e a multa de 40% do FGTS, variando conforme salário, tempo de casa e motivo da saída. O cálculo é feito com base no seu contracheque."]},
   {"q":"Em quanto tempo preciso entrar com ação trabalhista?","a":["O prazo é de até 2 anos após o fim do contrato, e nele você pode cobrar os direitos dos últimos 5 anos trabalhados."]},
  ],
- "band_h2":"Calcule sua rescisão gratuitamente",
+ "band_h2":"Confira os valores da sua rescisão",
  "band_sub":"Envie seu contracheque e as datas de admissão e saída. Confiro se você recebeu tudo a que tem direito.",
  "contact_h2":"Fale com um advogado trabalhista",
  "about_line":"Atuação em Direito do Trabalho e Cível, com a mesma atenção em cada caso — da primeira ação à continuidade de um problema antigo.",
@@ -1686,6 +1689,7 @@ def sitemap_xml():
     """Gera o sitemap.xml a partir de LANDING + PRACTICES (forma com barra /slug/)."""
     today = datetime.date.today().isoformat()
     entries = [(f"{LANDING}/", "1.0")] + [(f"{LANDING}/{slug}/", "0.8") for slug, _ in PRACTICES]
+    entries.append((PERFIL, "0.9"))
     entries.append((f"{LANDING}/privacidade/", "0.2"))
     entries.append((f"{LANDING}/termos/", "0.2"))
     urls = "\n".join(
