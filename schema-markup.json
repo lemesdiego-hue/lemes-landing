@@ -101,7 +101,7 @@
         "@type": "LegalService",
         "@id": "https://lemesadvogados.com/civel/#legalservice",
         "name": "Lemes Sociedade Individual de Advogados",
-        "description": "Divórcio, inventário, partilha e pequenas causas. Advogado cível perto de você em São Paulo. Fale agora pelo WhatsApp e tire suas dúvidas.",
+        "description": "Advogado cível em São Paulo, com escritório em Perdizes. Veja o que ele resolve, prazos para agir, Juizado ou Justiça Comum e onde o processo corre.",
         "url": "https://lemesadvogados.com/civel/",
         "telephone": "+55-11-99515-5021",
         "email": "diego@lemesadvogados.com",
@@ -146,10 +146,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "O que faz um advogado cível?",
+            "name": "Qual a diferença entre advogado cível e civil?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "O advogado cível atua em conflitos do dia a dia entre pessoas e empresas: divórcio, inventário, partilha, contratos, cobranças, indenizações por danos morais e materiais e causas de consumo, entre outros."
+              "text": "Nenhuma na prática. As duas palavras são usadas para quem atua em Direito Civil: contratos, cobranças, indenizações, família, herança e consumo."
             }
           },
           {
@@ -157,15 +157,15 @@
             "name": "Tem advogado cível perto de mim em São Paulo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sim. O escritório fica em Perdizes, São Paulo, e atende toda a cidade, com início do atendimento pelo WhatsApp para a sua comodidade."
+              "text": "O escritório fica em Perdizes, na zona oeste, e atende toda a cidade, com hora marcada ou por WhatsApp e vídeo."
             }
           },
           {
             "@type": "Question",
-            "name": "Como funciona o Juizado de Pequenas Causas?",
+            "name": "Que documentos devo separar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "O Juizado Especial Cível julga causas de até 40 salários mínimos de forma mais simples e rápida. Até 20 salários mínimos é possível ingressar sem advogado, mas a orientação jurídica ajuda a montar o pedido e reunir provas."
+              "text": "Contrato ou proposta, comprovantes de pagamento, mensagens com data, notas fiscais, protocolos de atendimento e um resumo dos fatos em ordem de data. Guarde a conversa inteira, e não só recortes."
             }
           },
           {
@@ -173,7 +173,15 @@
             "name": "Quanto custa um advogado cível?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Depende da complexidade e do tipo de ação. Em muitos casos é possível trabalhar com honorários combinados previamente ou vinculados ao êxito. Na primeira conversa, explico os valores com transparência, sem compromisso."
+              "text": "Varia com a complexidade, o valor em discussão e a fase do caso. A OAB/SP publica uma tabela de referência, e o valor é combinado em contrato antes do início."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quanto tempo demora uma ação cível?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não há prazo certo. Depende da vara, das provas, de perícia e de recursos. Um acordo pode encerrar o caso antes."
             }
           }
         ]
@@ -188,7 +196,7 @@
         "@type": "LegalService",
         "@id": "https://lemesadvogados.com/divorcio/#legalservice",
         "name": "Lemes Sociedade Individual de Advogados",
-        "description": "Divórcio no cartório ou judicial, consensual ou litigioso. Saiba quanto custa e como funciona com advogado de divórcio em SP. Fale pelo WhatsApp.",
+        "description": "Divórcio em São Paulo no cartório ou na Justiça: quando cabe, com filhos menores, documentos, quanto custa o cartório em 2026 e onde o processo corre.",
         "url": "https://lemesadvogados.com/divorcio/",
         "telephone": "+55-11-99515-5021",
         "email": "diego@lemesadvogados.com",
@@ -232,42 +240,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Como funciona o divórcio no cartório?",
+            "name": "Precisa de advogado para o divórcio no cartório?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "É feito por escritura pública, com acordo do casal e presença obrigatória de advogado. Costuma ser concluído em poucos dias e, tradicionalmente, é indicado quando não há filhos menores ou incapazes — embora regras recentes venham ampliando as hipóteses em casos específicos."
+              "text": "Sim. O tabelião só faz a escritura se o casal estiver assistido por advogado ou defensor público (CPC, art. 733, § 2º). O mesmo advogado pode atender os dois, se houver acordo."
             }
           },
           {
             "@type": "Question",
-            "name": "Qual a diferença entre divórcio judicial e extrajudicial?",
+            "name": "Dá para fazer divórcio no cartório com filho menor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "O extrajudicial é feito em cartório quando há consenso e nenhuma pendência sobre filhos menores. O judicial corre na Justiça e é necessário quando há litígio ou questões de guarda, convivência e alimentos de filhos menores a decidir."
+              "text": "Sim, se a guarda, a convivência e a pensão já tiverem sido resolvidas na Justiça. Sem isso, o divórcio com filhos menores é feito no Judiciário."
             }
           },
           {
             "@type": "Question",
-            "name": "Quanto custa um divórcio com advogado?",
+            "name": "Quanto custa o divórcio no cartório em São Paulo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Soma os emolumentos do cartório (que variam com o valor dos bens) e os honorários do advogado. O divórcio consensual, sem disputa de patrimônio, tende a custar menos. Explico a estimativa na primeira conversa."
+              "text": "Na Capital, a escritura sem valor declarado custa R$ 615,30 em 2026. Com bens, o valor segue faixas. Somam-se os honorários do advogado e eventuais registros."
             }
           },
           {
             "@type": "Question",
-            "name": "Posso me divorciar sem advogado?",
+            "name": "O outro não quer assinar. Consigo me divorciar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Não. A presença de advogado é obrigatória em qualquer divórcio. No divórcio consensual, o mesmo advogado pode atender o casal, reduzindo custos."
+              "text": "Sim. O divórcio não depende da concordância do outro cônjuge, mas nesse caso é pedido na Justiça. Bens, guarda e pensão podem continuar em discussão."
             }
           },
           {
             "@type": "Question",
-            "name": "Como fica a guarda dos filhos no divórcio?",
+            "name": "Preciso dividir os bens para me divorciar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A regra é a guarda compartilhada, em que ambos os pais participam das decisões, com definição da convivência e da pensão. Em situações específicas, pode ser fixada guarda unilateral, sempre considerando o melhor interesse da criança."
+              "text": "Não. O divórcio pode ser concedido sem partilha prévia (Código Civil, art. 1.581). Deixar para depois, porém, pode gerar conflito e custo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quanto tempo demora?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No cartório, depende dos documentos e da agenda do tabelião. Na Justiça, depende do acordo, da vara e das provas. Não há prazo garantido."
             }
           }
         ]
@@ -282,7 +298,7 @@
         "@type": "LegalService",
         "@id": "https://lemesadvogados.com/inventario/#legalservice",
         "name": "Lemes Sociedade Individual de Advogados",
-        "description": "Tabela OAB/SP 2026: referência de 6% no inventário em cartório e 8% na Justiça. Veja o ITCMD, a escritura, os prazos e exemplos de custo em São Paulo.",
+        "description": "Do que depende o honorário do inventário e quanto custam o ITCMD e a escritura em São Paulo em 2026, com exemplos por valor dos bens e prazos.",
         "url": "https://lemesadvogados.com/inventario/",
         "telephone": "+55-11-99515-5021",
         "email": "diego@lemesadvogados.com",
@@ -329,7 +345,7 @@
             "name": "Quanto um advogado cobra para fazer um inventário no cartório?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A referência da tabela da OAB/SP de 2026 é de 6% sobre o valor dos bens ou sobre a parte de cada herdeiro, com mínimo de R$ 4.344,80. O valor final é combinado em contrato. Imposto, escritura e registro são pagos à parte."
+              "text": "Em geral, um percentual sobre os bens ou sobre a parte de cada herdeiro, definido conforme o patrimônio, os documentos e o acordo entre os herdeiros. O valor é combinado em contrato. Imposto, escritura e registro são pagos à parte."
             }
           },
           {
@@ -337,7 +353,7 @@
             "name": "Qual a tabela OAB para inventário em SP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Em 2026, a referência é de 6% no inventário extrajudicial (mínimo de R$ 4.344,80), 8% no judicial sem litígio e 10% no judicial com litígio (mínimo de R$ 6.082,72 nos dois). O valor final é combinado em contrato, conforme a complexidade do caso."
+              "text": "A OAB/SP publica todo ano uma tabela de referência, com itens próprios para inventário em cartório, judicial sem litígio e judicial com litígio (itens 6.23 a 6.25 em 2026). Ela pode ser consultada no site da OAB/SP e não é um preço fixo."
             }
           },
           {
@@ -652,7 +668,7 @@
         "@type": "LegalService",
         "@id": "https://lemesadvogados.com/imobiliario/#legalservice",
         "name": "Lemes Sociedade Individual de Advogados",
-        "description": "Usucapião, regularização de imóvel, despejo ou reintegração de posse? Advogado imobiliário em São Paulo. Fale agora pelo WhatsApp, sem compromisso.",
+        "description": "Usucapião, regularização de imóvel, despejo ou reintegração de posse? Advogado imobiliário em São Paulo. Fale agora pelo WhatsApp.",
         "url": "https://lemesadvogados.com/imobiliario/",
         "telephone": "+55-11-99515-5021",
         "email": "diego@lemesadvogados.com",
@@ -747,7 +763,7 @@
         "@type": "LegalService",
         "@id": "https://lemesadvogados.com/empresarial/#legalservice",
         "name": "Lemes Sociedade Individual de Advogados",
-        "description": "Advogado empresarial em São Paulo. Assessoria preventiva, societário, acordos de sócios, marcas e contratos comerciais. Fale agora pelo WhatsApp.",
+        "description": "Advogado empresarial em São Paulo para acordo de sócios, saída e exclusão de sócio, contratos, cobranças e marcas. Escritório em Perdizes.",
         "url": "https://lemesadvogados.com/empresarial/",
         "telephone": "+55-11-99515-5021",
         "email": "diego@lemesadvogados.com",
@@ -792,34 +808,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "O que é e para que serve uma Holding Familiar?",
+            "name": "O que faz um advogado empresarial?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "É uma empresa constituída com o objetivo de administrar e centralizar o patrimônio de uma família (imóveis, participações societárias, ativos). Ela serve para proteger legalmente os bens familiares contra riscos operacionais das empresas de mercado, planejar a herança em vida sem necessidade de inventário futuro e economizar impostos na locação e venda de bens."
+              "text": "Cuida das questões jurídicas da empresa: sócios, contratos, cobranças, marcas, tributos e processos, tanto na prevenção quanto na defesa."
             }
           },
           {
             "@type": "Question",
-            "name": "Por que o Contrato Social padrão de internet é perigoso?",
+            "name": "Quero sair da sociedade e meu sócio não deixa. O que fazer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Porque ele é genérico e não prevê conflitos reais. Ele não diz o que acontece se um sócio falecer (se os herdeiros assumem ou são pagos), como calcular o valor da empresa para pagar quem sai, ou quem tem a palavra final em impasses. Qualquer briga em um contrato genérico pode parar a operação da empresa na Justiça."
+              "text": "Na sociedade por prazo indeterminado, o sócio pode sair avisando os demais com 60 dias de antecedência (Código Civil, art. 1.029). Se não houver acordo sobre o registro ou o valor da parte, o caso pode ir à Justiça."
             }
           },
           {
             "@type": "Question",
-            "name": "O que acontece se eu não registrar minha marca no INPI?",
+            "name": "Posso sair de uma empresa com dívidas?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Você corre o risco de ser notificado a qualquer momento por outra empresa que registrou a marca primeiro, sendo obrigado a remover seu site do ar, mudar de redes sociais, descartar embalagens e mudar de nome fantasia da noite para o dia, além de poder sofrer ação de perdas e danos pelo uso indevido da marca alheia."
+              "text": "Pode, mas a saída não apaga as obrigações anteriores. Em regra, o ex-sócio pode responder por elas por até 2 anos depois do registro da saída, e dívidas trabalhistas e tributárias têm regras próprias."
             }
           },
           {
             "@type": "Question",
-            "name": "Como o escritório pode ajudar na redução de processos trabalhistas?",
+            "name": "Acordo de sócios precisa ser registrado?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Através de um compliance e auditoria trabalhista preventiva. Analisamos os contratos de trabalho, prestadores de serviços (PJ), horas extras e formas de remuneração para identificar e estancar brechas legais que geram processos judiciais, reduzindo drasticamente o passivo trabalhista da empresa."
+              "text": "Ele vale entre os sócios mesmo sem registro. O registro ou arquivamento pode ser importante para que terceiros e a própria empresa sejam obrigados a respeitá-lo, conforme o caso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Holding familiar evita inventário?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pode reduzir o que precisa ser inventariado, se as quotas forem transferidas em vida de forma correta. Não elimina o inventário em todos os casos nem os impostos da transferência."
             }
           }
         ]

@@ -11,18 +11,18 @@ Meta  (144): Foi demitido ou tem horas extras não pagas? Calcule sua rescisão 
 H1: Advogado Trabalhista em São Paulo
 
 ## /civel — https://lemesadvogados.com/civel/
-Title (45): Advogado Cível em São Paulo | Lemes Advogados
-Meta  (138): Divórcio, inventário, partilha e pequenas causas. Advogado cível perto de você em São Paulo. Fale agora pelo WhatsApp e tire suas dúvidas.
+Title (57): Advogado Cível em São Paulo: Contratos, Cobranças e Danos
+Meta  (148): Advogado cível em São Paulo, com escritório em Perdizes. Veja o que ele resolve, prazos para agir, Juizado ou Justiça Comum e onde o processo corre.
 H1: Advogado Cível em São Paulo
 
 ## /divorcio — https://lemesadvogados.com/divorcio/
-Title (56): Advogado de Divórcio em SP | Cartório e Judicial | Lemes
-Meta  (145): Divórcio no cartório ou judicial, consensual ou litigioso. Saiba quanto custa e como funciona com advogado de divórcio em SP. Fale pelo WhatsApp.
+Title (58): Advogado de Divórcio em São Paulo | Cartório e Custos 2026
+Meta  (150): Divórcio em São Paulo no cartório ou na Justiça: quando cabe, com filhos menores, documentos, quanto custa o cartório em 2026 e onde o processo corre.
 H1: Advogado de Divórcio em São Paulo
 
 ## /inventario — https://lemesadvogados.com/inventario/
-Title (59): Quanto um Advogado Cobra por Inventário? Tabela OAB/SP 2026
-Meta  (150): Tabela OAB/SP 2026: referência de 6% no inventário em cartório e 8% na Justiça. Veja o ITCMD, a escritura, os prazos e exemplos de custo em São Paulo.
+Title (58): Quanto um Advogado Cobra por Inventário? Custos em SP 2026
+Meta  (142): Do que depende o honorário do inventário e quanto custam o ITCMD e a escritura em São Paulo em 2026, com exemplos por valor dos bens e prazos.
 H1: Advogado de Inventário em São Paulo
 
 ## /aereo — https://lemesadvogados.com/aereo/
@@ -42,12 +42,12 @@ H1: Advogado de Família em São Paulo
 
 ## /imobiliario — https://lemesadvogados.com/imobiliario/
 Title (51): Advogado Imobiliário SP | Usucapião e Regularização
-Meta  (147): Usucapião, regularização de imóvel, despejo ou reintegração de posse? Advogado imobiliário em São Paulo. Fale agora pelo WhatsApp, sem compromisso.
+Meta  (130): Usucapião, regularização de imóvel, despejo ou reintegração de posse? Advogado imobiliário em São Paulo. Fale agora pelo WhatsApp.
 H1: Advogado Imobiliário em São Paulo
 
 ## /empresarial — https://lemesadvogados.com/empresarial/
-Title (57): Advogado Empresarial SP | Assessoria e Defesa de Empresas
-Meta  (145): Advogado empresarial em São Paulo. Assessoria preventiva, societário, acordos de sócios, marcas e contratos comerciais. Fale agora pelo WhatsApp.
+Title (54): Advogado Empresarial em São Paulo | Sócios e Contratos
+Meta  (138): Advogado empresarial em São Paulo para acordo de sócios, saída e exclusão de sócio, contratos, cobranças e marcas. Escritório em Perdizes.
 H1: Advogado Empresarial em São Paulo
 
 ## /societario — https://lemesadvogados.com/societario/

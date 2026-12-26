@@ -358,7 +358,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
 .prose h3{font-size:var(--s1);margin-top:2rem;scroll-margin-top:6rem}.prose h2[id],#perguntas{scroll-margin-top:6rem}
 .prose .sec-cta{margin-top:1.4rem}.prose a.btn{color:#fff;text-decoration:none;overflow-wrap:normal}
 .prose{overflow-wrap:break-word}
-.prose .tbl{overflow-x:auto;margin-top:1.2rem}.prose .tbl table{width:100%;border-collapse:collapse;font-size:.98rem;overflow-wrap:normal}.prose .tbl th,.prose .tbl td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid rgba(0,0,0,.14);vertical-align:top}.prose .tbl td+td{white-space:nowrap}.prose .tbl th{font-weight:600;color:var(--ink)}
+.prose .tbl{overflow-x:auto;margin-top:1.2rem}.prose .tbl table{width:100%;border-collapse:collapse;font-size:.98rem;overflow-wrap:normal}.prose .tbl th,.prose .tbl td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid rgba(0,0,0,.14);vertical-align:top}.prose .tbl .num{white-space:nowrap}.prose .tbl th{font-weight:600;color:var(--ink)}
 @media(min-width:900px){
  .prose--split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
  .prose--split>h2{grid-column:1;margin-top:3rem;font-size:var(--s2)}
@@ -515,7 +515,7 @@ def prose_html(blocks):
         if b.get("table"):  # tabela da seção; "after" = parágrafos depois dela
             t = b["table"]
             head = "".join(f'<th scope="col">{esc(c)}</th>' for c in t["head"])
-            rows = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
+            rows = "".join("<tr>" + "".join(("<td class=\"num\">" if c[:3] == "R$ " else "<td>") + esc(c) + "</td>" for c in r) + "</tr>" for r in t["rows"])
             out.append(f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
         for p in b.get("after", []):
             out.append(f"<p>{p}</p>")
@@ -670,7 +670,7 @@ CONTACT = r"""<section class="section wrap" id="contato">
  <div class="g3 contact">
   <div class="c1">
    <h2>$contact_h2</h2>
-   <p class="lead">Prefere escrever? Preencha o formulário e a mensagem abre pronta no WhatsApp. A primeira conversa é sem compromisso.</p>
+   <p class="lead">Prefere escrever? Preencha o formulário e a mensagem abre pronta no WhatsApp.</p>
    <div class="napcard">
     <b>$name</b><br>
     $street — $district<br>
@@ -862,11 +862,11 @@ PAGES["trabalhista"] = {
 
 PAGES["civel"] = {
  "slug":"civel",
- "title":"Advogado Cível em São Paulo | Lemes Advogados",
- "meta":"Divórcio, inventário, partilha e pequenas causas. Advogado cível perto de você em São Paulo. Fale agora pelo WhatsApp e tire suas dúvidas.",
+ "title":"Advogado Cível em São Paulo: Contratos, Cobranças e Danos",
+ "meta":"Advogado cível em São Paulo, com escritório em Perdizes. Veja o que ele resolve, prazos para agir, Juizado ou Justiça Comum e onde o processo corre.",
  "h1":"Advogado Cível em São Paulo",
- "hero_sub":"Divórcio, inventário, partilha, contratos e pequenas causas. Atendimento próximo e personalizado por um advogado cível especialista para orientar e defender seus direitos com total transparência.",
- "hero_note":"Advogado cível perto de você · Atendimento em todo São Paulo",
+ "hero_sub":"Contratos descumpridos, cobranças, indenizações, problemas de consumo e questões de família. Analiso os documentos, explico os caminhos e acompanho o caso do começo ao fim.",
+ "hero_note":"Escritório em Perdizes · Atendimento presencial e por WhatsApp em toda a cidade",
  "knows":["Direito Civil","Divórcio","Inventário","Partilha de bens","Pequenas causas","Contratos","Indenizações"],
  "sit_eyebrow":"Áreas do direito cível",
  "sit_h2":"Como podemos ajudar",
@@ -880,12 +880,11 @@ PAGES["civel"] = {
   {"t":"Família e união estável","d":"Reconhecimento e dissolução de união estável, alimentos e guarda."},
  ],
  "prose":[
-  {"h2":"Advogado cível perto de você em São Paulo",
-   "p":["Se você precisa de um <strong>advogado cível em São Paulo</strong> para assessorar em questões familiares, contratuais ou patrimoniais, o escritório está localizado em <strong>Perdizes, São Paulo</strong> e atende tanto de forma digital quanto física. O atendimento inicial do seu caso é feito de forma prática via WhatsApp diretamente pelo advogado cível responsável, garantindo acompanhamento especializado do início ao fim do processo."]},
-  {"h2":"Pequenas causas: quando vale a pena", "id":"pequenas-causas",
-   "p":["O Juizado Especial Cível julga conflitos de até 40 salários mínimos, tais como cobranças indevidas, problemas em relações de consumo e descumprimento de pequenos contratos. Para causas de até 20 salários mínimos, a lei permite ingressar sem assistência jurídica, porém o acompanhamento de um <strong>advogado cível</strong> experiente aumenta significativamente as chances de êxito e evita falhas técnicas processuais que costumam atrasar ou anular seu direito."]},
-  {"h2":"Divórcio e inventário: as demandas mais comuns",
-   "p":["A atuação de um <strong>advogado cível</strong> qualificado também é de suma importância em momentos cruciais de transição e partilha patrimonial, tais como o <strong>divórcio</strong> e o <strong>inventário</strong>. Quando há consenso e concordância mútua, ambos os procedimentos podem ser realizados extrajudicialmente de maneira rápida e com custos reduzidos diretamente em cartório. Conte com a assessoria especializada do nosso advogado cível e confira os guias completos sobre como funciona o <a href=\"/divorcio/\">divórcio em cartório</a> e o <a href=\"/inventario/\">inventário extrajudicial</a>."]},
+  {"h2": "O que faz um advogado cível", "id": "o-que-faz", "p": ["O <strong>advogado cível</strong> cuida de conflitos entre pessoas, ou entre pessoas e empresas, que não são criminais nem trabalhistas. Na prática, os casos mais comuns em São Paulo são estes:"], "ul": ["<strong>Contratos:</strong> serviço não entregue, compra desfeita, multa abusiva;", "<strong>Cobranças:</strong> receber o que devem a você ou se defender de uma cobrança;", "<strong>Indenizações:</strong> prejuízo financeiro, dano moral, nome negativado por engano;", "<strong>Consumo e bancos:</strong> golpes, descontos e empréstimos não reconhecidos (<a href=\"/bancario/\">direito bancário</a>);", "<strong>Veículos e imóveis:</strong> <a href=\"/veiculos/\">compra e financiamento de carro</a>, <a href=\"/imobiliario/\">aluguel, usucapião e regularização</a>;", "<strong>Família e herança:</strong> <a href=\"/divorcio/\">divórcio</a>, <a href=\"/familia/\">pensão e guarda</a> e <a href=\"/inventario/\">inventário</a>."]},
+  {"h2": "Juizado Especial ou Justiça Comum?", "id": "pequenas-causas", "p": ["A escolha depende do valor, da prova necessária e de quem está do outro lado. Compare:"], "table": {"head": ["", "Juizado Especial Cível", "Justiça Comum"], "rows": [["Valor", "Até 40 salários mínimos", "Sem limite"], ["Advogado", "Opcional até 20 salários; obrigatório acima disso e em qualquer recurso", "Obrigatório"], ["Custas para entrar", "Não há em primeiro grau", "Há, salvo justiça gratuita"], ["Perícia complexa", "Pode tornar o Juizado inadequado", "Possível"], ["Quem pode propor", "Pessoa física capaz, MEI, micro e pequena empresa", "Qualquer pessoa ou empresa"]]}, "after": ["Base: Lei nº 9.099/1995, arts. 3º, 8º, 9º, 41 e 54. Se quiser ir por conta própria, veja <a href=\"/noticias/como-entrar-juizado-especial-sem-advogado-passo-a-passo/\">como entrar no Juizado sem advogado</a>."]},
+  {"h2": "Qual é o prazo para agir", "id": "prazos", "p": ["Quem espera demais pode perder o direito de cobrar. Os prazos mais comuns são:"], "table": {"head": ["Situação", "Prazo", "Lei"], "rows": [["Problema aparente em produto ou serviço (reclamar)", "30 dias (não duráveis) ou 90 dias (duráveis)", "CDC, art. 26"], ["Indenização por dano fora de contrato", "3 anos", "Código Civil, art. 206, § 3º, V"], ["Aluguel não pago", "3 anos", "Código Civil, art. 206, § 3º, I"], ["Dívida líquida em documento", "5 anos", "Código Civil, art. 206, § 5º, I"], ["Acidente de consumo", "5 anos", "CDC, art. 27"], ["Sem prazo próprio na lei", "10 anos", "Código Civil, art. 205"]]}, "after": ["A data de início e as regras de contagem mudam conforme o caso. Confira antes de concluir que o prazo acabou."]},
+  {"h2": "Onde o processo corre em São Paulo", "id": "foro", "p": ["A Capital é dividida entre o <strong>Foro Central</strong> e os <strong>foros regionais</strong>, definidos pelo endereço. No caso de consumo, o cliente pode, em regra, processar a empresa no foro do <strong>próprio domicílio</strong> (CDC, art. 101, I). A maior parte dos processos é eletrônica, e muitas audiências podem ser por vídeo.", "O escritório fica na Rua Coronel Melo de Oliveira, 557, em <strong>Perdizes</strong>, e atende clientes de toda a cidade."]},
+  {"h2": "Quanto custa um advogado cível", "id": "quanto-custa", "p": ["Depende do valor em discussão, da complexidade e da fase do caso. Além dos honorários, a Justiça Comum tem custas, salvo justiça gratuita. A OAB/SP publica uma <a href=\"https://www.oabsp.org.br/upload/365277433.pdf\" rel=\"noopener\" target=\"_blank\">Tabela de Honorários da OAB/SP 2026</a>, que serve de referência a clientes e advogados. Os honorários são combinados por escrito, antes do início."]},
  ],
  "steps_h2":"Como começamos",
  "steps":[
@@ -895,46 +894,44 @@ PAGES["civel"] = {
  ],
  "faq_h2":"Perguntas frequentes sobre direito cível",
  "faqs":[
-  {"q":"O que faz um advogado cível?","a":["O advogado cível atua em conflitos do dia a dia entre pessoas e empresas: divórcio, inventário, partilha, contratos, cobranças, indenizações por danos morais e materiais e causas de consumo, entre outros."]},
-  {"q":"Tem advogado cível perto de mim em São Paulo?","a":["Sim. O escritório fica em Perdizes, São Paulo, e atende toda a cidade, com início do atendimento pelo WhatsApp para a sua comodidade."]},
-  {"q":"Como funciona o Juizado de Pequenas Causas?","a":["O Juizado Especial Cível julga causas de até 40 salários mínimos de forma mais simples e rápida. Até 20 salários mínimos é possível ingressar sem advogado, mas a orientação jurídica ajuda a montar o pedido e reunir provas."]},
-  {"q":"Quanto custa um advogado cível?","a":["Depende da complexidade e do tipo de ação. Em muitos casos é possível trabalhar com honorários combinados previamente ou vinculados ao êxito. Na primeira conversa, explico os valores com transparência, sem compromisso."]},
+  {"q": "Qual a diferença entre advogado cível e civil?", "a": ["Nenhuma na prática. As duas palavras são usadas para quem atua em Direito Civil: contratos, cobranças, indenizações, família, herança e consumo."]},
+  {"q": "Tem advogado cível perto de mim em São Paulo?", "a": ["O escritório fica em Perdizes, na zona oeste, e atende toda a cidade, com hora marcada ou por WhatsApp e vídeo."]},
+  {"q": "Que documentos devo separar?", "a": ["Contrato ou proposta, comprovantes de pagamento, mensagens com data, notas fiscais, protocolos de atendimento e um resumo dos fatos em ordem de data. Guarde a conversa inteira, e não só recortes."]},
+  {"q": "Quanto custa um advogado cível?", "a": ["Varia com a complexidade, o valor em discussão e a fase do caso. A OAB/SP publica uma tabela de referência, e o valor é combinado em contrato antes do início."]},
+  {"q": "Quanto tempo demora uma ação cível?", "a": ["Não há prazo certo. Depende da vara, das provas, de perícia e de recursos. Um acordo pode encerrar o caso antes."]},
  ],
  "band_h2":"Tire sua dúvida cível agora",
- "band_sub":"Conte sua situação pelo WhatsApp. Explico, sem compromisso, se há o que fazer e qual o caminho.",
+ "band_sub":"Conte sua situação pelo WhatsApp. Explico se há o que fazer e qual é o caminho.",
  "contact_h2":"Fale com um advogado cível",
  "about_line":"Atuação em Direito Civil e de Família — divórcio, inventário, partilha, contratos e pequenas causas — com atendimento próximo e linguagem clara.",
 }
 
 PAGES["divorcio"] = {
  "slug":"divorcio",
- "title":"Advogado de Divórcio em SP | Cartório e Judicial | Lemes",
- "meta":"Divórcio no cartório ou judicial, consensual ou litigioso. Saiba quanto custa e como funciona com advogado de divórcio em SP. Fale pelo WhatsApp.",
+ "title":"Advogado de Divórcio em São Paulo | Cartório e Custos 2026",
+ "meta":"Divórcio em São Paulo no cartório ou na Justiça: quando cabe, com filhos menores, documentos, quanto custa o cartório em 2026 e onde o processo corre.",
  "h1":"Advogado de Divórcio em São Paulo",
- "hero_sub":"Divórcio no cartório ou na Justiça, consensual ou litigioso. Explico como funciona, quanto custa e cuido de tudo para que seja o mais tranquilo possível.",
- "hero_note":"Divórcio em cartório · Partilha e guarda · Atendimento reservado",
+ "hero_sub":"Divórcio no cartório ou na Justiça, com ou sem acordo. Explico o caminho, os documentos e os custos, com discrição, e acompanho até a averbação.",
+ "hero_note":"Escritório em Perdizes · Atendimento reservado, presencial ou por vídeo",
  "knows":["Divórcio","Divórcio extrajudicial","Divórcio consensual","Partilha de bens","Guarda de filhos","Pensão alimentícia"],
  "sit_eyebrow":"Tipos de divórcio",
  "sit_h2":"Qual é o seu caso",
  "sit_sub":"O caminho muda conforme há ou não acordo e filhos menores. Veja as situações mais comuns.",
  "cards":[
-  {"t":"Divórcio no cartório","d":"Quando o casal está de acordo e não há filhos menores ou incapazes, o divórcio pode ser feito por escritura, de forma rápida."},
-  {"t":"Divórcio consensual","d":"Há acordo sobre bens, guarda e pensão. É mais rápido e barato, mesmo quando precisa correr na Justiça."},
-  {"t":"Divórcio litigioso","d":"Não há acordo. A Justiça decide partilha, guarda e pensão. Conduzo a defesa dos seus interesses."},
-  {"t":"Partilha de bens","d":"Divisão do patrimônio conforme o regime de casamento. Imóveis, veículos, contas e dívidas."},
-  {"t":"Guarda dos filhos","d":"Definição da guarda (em regra compartilhada), convivência e responsabilidades."},
-  {"t":"Pensão alimentícia","d":"Fixação ou revisão de pensão para filhos e, em alguns casos, para o ex-cônjuge."},
+  {"t": "Divórcio no cartório", "d": "Feito por escritura pública, quando o casal está de acordo. Com filhos menores, há uma condição extra."},
+  {"t": "Divórcio consensual", "d": "O casal concorda com o divórcio. Guarda e pensão são definidas no acordo, e a partilha pode ficar para depois."},
+  {"t": "Divórcio litigioso", "d": "Não há acordo. A Justiça decide o que está em disputa: partilha, guarda ou pensão."},
+  {"t": "Partilha de bens", "d": "Divisão conforme o regime de casamento: imóveis, veículos, contas e dívidas."},
+  {"t": "Guarda dos filhos", "d": "Guarda, convivência e responsabilidades. Em regra, a guarda é compartilhada."},
+  {"t": "Pensão alimentícia", "d": "Fixação ou revisão de pensão para filhos e, em alguns casos, para o ex-cônjuge."},
  ],
  "prose":[
-  {"h2":"Como funciona o divórcio no cartório", "id":"cartorio",
-   "p":["O divórcio em cartório (extrajudicial) é feito por <strong>escritura pública</strong> e costuma ser concluído em poucos dias. Para isso, o casal precisa estar <strong>de acordo</strong> sobre o fim do casamento e a partilha, e a presença de advogado é <strong>obrigatória</strong>, mesmo no cartório.",
-        "Tradicionalmente, o caminho do cartório era reservado a casais <strong>sem filhos menores ou incapazes</strong>. Regras recentes vêm ampliando essas hipóteses em situações específicas, por isso o ideal é avaliar o seu caso antes de decidir o caminho."]},
-  {"h2":"Qual a diferença entre divórcio judicial e extrajudicial",
-   "p":["No <strong>extrajudicial</strong> (cartório), tudo é resolvido por escritura quando há consenso e não há questões pendentes envolvendo filhos menores. No <strong>judicial</strong>, o processo corre perante o juiz — necessário quando há litígio ou quando é preciso decidir guarda, convivência ou alimentos de filhos menores. O divórcio consensual judicial costuma ser bem mais rápido que o litigioso."]},
-  {"h2":"Quanto custa um divórcio com advogado",
-   "p":["O custo varia conforme o caminho. No cartório, há os <strong>emolumentos</strong> (taxas do tabelionato, que variam com o valor dos bens) somados aos <strong>honorários</strong> do advogado. No divórcio consensual, sem disputa de patrimônio, os valores tendem a ser menores. Na primeira conversa, explico a estimativa com transparência, sem compromisso."]},
-  {"h2":"Posso me divorciar sem advogado?",
-   "p":["Não. A lei exige a participação de advogado em qualquer divórcio, seja no cartório, seja na Justiça. O advogado pode ser comum ao casal no divórcio consensual, o que reduz custos e agiliza o processo."]},
+  {"h2": "Cartório ou Justiça: qual é o seu caso", "id": "cartorio", "p": ["O divórcio pode ser feito em <strong>cartório</strong> quando o casal está de acordo. Sem acordo, o caminho é a <strong>Justiça</strong>. A tabela resume:"], "table": {"head": ["Situação", "Cartório", "Justiça"], "rows": [["Há acordo, sem filhos menores", "Sim", "Também pode"], ["Há acordo, com filhos menores", "Só se guarda, convivência e pensão já foram resolvidas na Justiça", "Sim, tudo em um processo"], ["Não há acordo", "Não", "Sim"], ["Falta dividir os bens", "Pode divorciar e deixar a partilha para depois", "Também pode"], ["Precisa de advogado", "Sim", "Sim"]]}, "after": ["Base: CPC, art. 733; Código Civil, art. 1.581; Resolução CNJ nº 35/2007, com as mudanças da Resolução nº 571/2024. O casal pode escolher qualquer cartório de notas, sem relação com o endereço."]},
+  {"h2": "Divórcio em cartório com filhos menores", "id": "filhos-menores", "p": ["Desde 2024, <strong>é possível</strong>, com uma condição: provar que a Justiça <strong>já resolveu</strong> a guarda, a convivência e a pensão dos filhos (Resolução CNJ nº 35/2007, art. 34, § 2º). O cartório não decide esses pontos.", "Se nada foi resolvido ainda, costuma ser mais simples levar o acordo completo ao juiz, em um processo consensual."]},
+  {"h2": "Quanto custa o divórcio em São Paulo em 2026", "id": "quanto-custa", "p": ["São dois custos diferentes: o <strong>cartório</strong> (ou as custas do processo) e os <strong>honorários</strong>. Pela <a href=\"https://cnbsp.org.br/2025/12/22/cnb-sp-divulga-as-tabelas-de-custas-e-emolumentos-de-2026-em-formato-excel/\" rel=\"noopener\" target=\"_blank\">tabela oficial dos cartórios de notas da Capital de 2026</a>, a escritura custa:"], "table": {"head": ["Escritura na Capital", "Valor em 2026"], "rows": [["Sem valor declarado (sem bens a partilhar)", "R$ 615,30"], ["Bens de R$ 268.940,01 a R$ 307.360,00", "R$ 4.176,24"], ["Bens de R$ 384.200,01 a R$ 768.400,00", "R$ 5.427,43"], ["Bens de R$ 768.400,01 a R$ 1.152.600,00", "R$ 6.026,36"]]}, "after": ["O cartório confirma a faixa e a forma de cálculo do seu caso. Pode haver ainda averbação no Registro Civil, registro de imóveis e imposto, se a divisão não for igual. Quem não pode pagar pode pedir gratuidade.", "Os <strong>honorários</strong> do advogado dependem de haver acordo, bens, filhos e processo. A OAB/SP publica uma <a href=\"https://www.oabsp.org.br/upload/365277433.pdf\" rel=\"noopener\" target=\"_blank\">Tabela de Honorários da OAB/SP 2026</a> como referência."]},
+  {"h2": "Documentos para o divórcio", "id": "documentos", "p": ["Separe o que tiver; o restante é pedido durante o trabalho:"], "ul": ["certidão de casamento atualizada, RG e CPF dos dois;", "pacto antenupcial, se houver;", "certidão de nascimento dos filhos e decisão sobre guarda e pensão, se já existir;", "matrícula dos imóveis, documento dos veículos, extratos e contratos de financiamento;", "comprovantes de renda e de gastos dos filhos, se houver pensão a definir."]},
+  {"h2": "Imóvel financiado, bens e dívidas", "id": "partilha", "p": ["A divisão depende do regime de bens. Na <strong>comunhão parcial</strong>, o mais comum, em regra se divide o que foi comprado durante o casamento. Em imóvel financiado, a conta costuma considerar o que foi pago nesse período, e o banco precisa concordar com a troca de devedor. Veja o guia <a href=\"/noticias/divorcio-uniao-estavel-imovel-financiado-guarda-partilha/\">divórcio com imóvel financiado e filhos</a>."]},
+  {"h2": "Onde corre o processo em São Paulo", "id": "foro", "p": ["No divórcio judicial, o processo corre no foro de quem tem a <strong>guarda do filho incapaz</strong>. Sem filho incapaz, vale o do último domicílio do casal. Se ninguém mora mais lá, vale o do réu. A vítima de violência doméstica pode usar o foro da própria residência (CPC, art. 53, I). Na Capital, o endereço define se é o Foro Central ou um regional."]},
  ],
  "steps_h2":"Como conduzo seu divórcio",
  "steps":[
@@ -944,22 +941,23 @@ PAGES["divorcio"] = {
  ],
  "faq_h2":"Perguntas frequentes sobre divórcio",
  "faqs":[
-  {"q":"Como funciona o divórcio no cartório?","a":["É feito por escritura pública, com acordo do casal e presença obrigatória de advogado. Costuma ser concluído em poucos dias e, tradicionalmente, é indicado quando não há filhos menores ou incapazes — embora regras recentes venham ampliando as hipóteses em casos específicos."]},
-  {"q":"Qual a diferença entre divórcio judicial e extrajudicial?","a":["O extrajudicial é feito em cartório quando há consenso e nenhuma pendência sobre filhos menores. O judicial corre na Justiça e é necessário quando há litígio ou questões de guarda, convivência e alimentos de filhos menores a decidir."]},
-  {"q":"Quanto custa um divórcio com advogado?","a":["Soma os emolumentos do cartório (que variam com o valor dos bens) e os honorários do advogado. O divórcio consensual, sem disputa de patrimônio, tende a custar menos. Explico a estimativa na primeira conversa."]},
-  {"q":"Posso me divorciar sem advogado?","a":["Não. A presença de advogado é obrigatória em qualquer divórcio. No divórcio consensual, o mesmo advogado pode atender o casal, reduzindo custos."]},
-  {"q":"Como fica a guarda dos filhos no divórcio?","a":["A regra é a guarda compartilhada, em que ambos os pais participam das decisões, com definição da convivência e da pensão. Em situações específicas, pode ser fixada guarda unilateral, sempre considerando o melhor interesse da criança."]},
+  {"q": "Precisa de advogado para o divórcio no cartório?", "a": ["Sim. O tabelião só faz a escritura se o casal estiver assistido por advogado ou defensor público (CPC, art. 733, § 2º). O mesmo advogado pode atender os dois, se houver acordo."]},
+  {"q": "Dá para fazer divórcio no cartório com filho menor?", "a": ["Sim, se a guarda, a convivência e a pensão já tiverem sido resolvidas na Justiça. Sem isso, o divórcio com filhos menores é feito no Judiciário."]},
+  {"q": "Quanto custa o divórcio no cartório em São Paulo?", "a": ["Na Capital, a escritura sem valor declarado custa R$ 615,30 em 2026. Com bens, o valor segue faixas. Somam-se os honorários do advogado e eventuais registros."]},
+  {"q": "O outro não quer assinar. Consigo me divorciar?", "a": ["Sim. O divórcio não depende da concordância do outro cônjuge, mas nesse caso é pedido na Justiça. Bens, guarda e pensão podem continuar em discussão."]},
+  {"q": "Preciso dividir os bens para me divorciar?", "a": ["Não. O divórcio pode ser concedido sem partilha prévia (Código Civil, art. 1.581). Deixar para depois, porém, pode gerar conflito e custo."]},
+  {"q": "Quanto tempo demora?", "a": ["No cartório, depende dos documentos e da agenda do tabelião. Na Justiça, depende do acordo, da vara e das provas. Não há prazo garantido."]},
  ],
  "band_h2":"Divórcio com discrição e clareza",
- "band_sub":"Conte sua situação pelo WhatsApp, com total sigilo. Explico o caminho mais rápido e menos desgastante para o seu caso.",
+ "band_sub":"Conte sua situação pelo WhatsApp, com sigilo. Explico os caminhos possíveis para o seu caso.",
  "contact_h2":"Fale com um advogado de divórcio",
  "about_line":"Atuação em Direito de Família, com atenção especial à discrição e ao bem-estar de quem está passando por um divórcio.",
 }
 
 PAGES["inventario"] = {
  "slug":"inventario",
- "title":"Quanto um Advogado Cobra por Inventário? Tabela OAB/SP 2026",
- "meta":"Tabela OAB/SP 2026: referência de 6% no inventário em cartório e 8% na Justiça. Veja o ITCMD, a escritura, os prazos e exemplos de custo em São Paulo.",
+ "title":"Quanto um Advogado Cobra por Inventário? Custos em SP 2026",
+ "meta":"Do que depende o honorário do inventário e quanto custam o ITCMD e a escritura em São Paulo em 2026, com exemplos por valor dos bens e prazos.",
  "h1":"Advogado de Inventário em São Paulo",
  "hero_sub":"Precisa abrir o inventário e fazer a partilha dos bens? Explico custos, prazos e como funciona no cartório ou na Justiça, e cuido de todo o processo.",
  "hero_note":"Inventário no cartório · Partilha · Atendimento à família",
@@ -971,21 +969,19 @@ PAGES["inventario"] = {
   {"t":"Inventário extrajudicial","d":"No cartório, por escritura, quando todos estão de acordo. Com herdeiro menor ou testamento também é possível, cumpridos os requisitos do CNJ."},
   {"t":"Inventário judicial","d":"Necessário quando há desacordo entre os herdeiros ou quando faltam os requisitos para fazer no cartório."},
   {"t":"Partilha de bens","d":"Divisão de imóveis, contas, veículos e participações entre os herdeiros conforme a lei."},
-  {"t":"Custo e tabela OAB","d":"Referência da OAB/SP, ITCMD de 4% e cartório: veja abaixo exemplos por valor do patrimônio."},
+  {"t":"Custos do inventário","d":"ITCMD de 4%, cartório e honorários: veja abaixo exemplos por valor do patrimônio."},
   {"t":"Prazo para abrir","d":"A lei prevê prazo para iniciar o inventário, com multa do ITCMD em caso de atraso em SP."},
   {"t":"Alvará judicial","d":"Para liberar valores urgentes (contas, FGTS, saldo) antes do fim do inventário."},
  ],
  "prose":[
   {"h2":"Quanto um advogado cobra para fazer um inventário?", "id":"custo",
-   "p":["A tabela da OAB/SP de 2026 indica como referência <strong>6% no inventário em cartório</strong> e <strong>8% no inventário judicial sem briga</strong> entre os herdeiros. Havendo litígio, a referência é de 10%. O percentual é calculado sobre o valor total dos bens ou sobre a parte de cada herdeiro."],
-   "table":{"head":["Tipo de inventário","Referência","Valor mínimo"],
-    "rows":[["Em cartório (extrajudicial)","6%","R$ 4.344,80"],["Judicial, sem litígio","8%","R$ 6.082,72"],["Judicial, com litígio","10%","R$ 6.082,72"],["Inventário negativo (sem bens)","—","R$ 4.344,80"]]},
-   "after":["Fonte: <a href=\"https://www.oabsp.org.br/upload/365277433.pdf\" rel=\"noopener\" target=\"_blank\">Tabela de Honorários Advocatícios da OAB/SP, 2026</a>, itens 6.23 a 6.25. A tabela é uma referência, não um preço fixo, e não representa os honorários deste escritório. O valor é combinado em contrato, conforme os bens, a documentação e o acordo entre os herdeiros."]},
+   "p":["Não há preço único. O honorário costuma ser um <strong>percentual sobre os bens</strong> ou sobre a parte de cada herdeiro, e depende destes pontos:"],
+   "ul":["<strong>caminho:</strong> em cartório, com todos de acordo, o trabalho tende a ser menor do que na Justiça;","<strong>conflito:</strong> desacordo entre herdeiros aumenta o trabalho e o tempo;","<strong>patrimônio:</strong> quantidade, tipo e regularidade dos bens;","<strong>documentos:</strong> imóvel sem registro, dívidas ou bens em outras cidades.","<strong>referência oficial:</strong> a OAB/SP publica a <a href=\"https://www.oabsp.org.br/upload/365277433.pdf\" rel=\"noopener\" target=\"_blank\">Tabela de Honorários Advocatícios da OAB/SP, 2026</a> (itens 6.23 a 6.25), separada por tipo de inventário. Ela não é um preço fixo."]},
   {"h2":"Quanto custa o inventário completo? Exemplos", "id":"exemplos",
    "p":["Além do advogado, entram na conta o <strong>ITCMD</strong> (imposto de 4% em São Paulo) e a <strong>escritura</strong>. Os exemplos são de inventário em cartório na capital, com todos de acordo, sem cônjuge e sem isenção de imposto:"],
-   "table":{"head":["Valor dos bens","Total estimado","ITCMD (4%)","Escritura","Referência OAB/SP (6%)"],
-    "rows":[["R$ 300 mil","R$ 34.176,24","R$ 12.000,00","R$ 4.176,24","R$ 18.000,00"],["R$ 500 mil","R$ 55.427,43","R$ 20.000,00","R$ 5.427,43","R$ 30.000,00"],["R$ 1 milhão","R$ 106.026,36","R$ 40.000,00","R$ 6.026,36","R$ 60.000,00"]]},
-   "after":["Certidões e registro dos imóveis são pagos à parte. Se havia cônjuge com direito à metade dos bens, essa metade não é herança, e o imposto diminui.",
+   "table":{"head":["Valor dos bens","Imposto + escritura","ITCMD (4%)","Escritura"],
+    "rows":[["R$ 300 mil","R$ 16.176,24","R$ 12.000,00","R$ 4.176,24"],["R$ 500 mil","R$ 25.427,43","R$ 20.000,00","R$ 5.427,43"],["R$ 1 milhão","R$ 46.026,36","R$ 40.000,00","R$ 6.026,36"]]},
+   "after":["Honorários, certidões e registro dos imóveis são pagos à parte. Se havia cônjuge com direito à metade dos bens, essa metade não é herança, e o imposto diminui.",
         "Veja cada conta, as isenções e a taxa da Justiça em <a href=\"/noticias/quanto-custa-inventario-sao-paulo-2026/\">quanto custa um inventário em São Paulo</a>."]},
   {"h2":"Como funciona o inventário extrajudicial", "id":"extrajudicial",
    "p":["O inventário extrajudicial é feito por <strong>escritura pública em cartório</strong> e é possível quando <strong>todos os herdeiros estão de acordo</strong> com a partilha e há advogado acompanhando. Costuma ser o caminho mais rápido quando a documentação está completa.",
@@ -1001,8 +997,8 @@ PAGES["inventario"] = {
  ],
  "faq_h2":"Perguntas frequentes sobre inventário",
  "faqs":[
-  {"q":"Quanto um advogado cobra para fazer um inventário no cartório?","a":["A referência da tabela da OAB/SP de 2026 é de 6% sobre o valor dos bens ou sobre a parte de cada herdeiro, com mínimo de R$ 4.344,80. O valor final é combinado em contrato. Imposto, escritura e registro são pagos à parte."]},
-  {"q":"Qual a tabela OAB para inventário em SP?","a":["Em 2026, a referência é de 6% no inventário extrajudicial (mínimo de R$ 4.344,80), 8% no judicial sem litígio e 10% no judicial com litígio (mínimo de R$ 6.082,72 nos dois). O valor final é combinado em contrato, conforme a complexidade do caso."]},
+  {"q":"Quanto um advogado cobra para fazer um inventário no cartório?","a":["Em geral, um percentual sobre os bens ou sobre a parte de cada herdeiro, definido conforme o patrimônio, os documentos e o acordo entre os herdeiros. O valor é combinado em contrato. Imposto, escritura e registro são pagos à parte."]},
+  {"q":"Qual a tabela OAB para inventário em SP?","a":["A OAB/SP publica todo ano uma tabela de referência, com itens próprios para inventário em cartório, judicial sem litígio e judicial com litígio (itens 6.23 a 6.25 em 2026). Ela pode ser consultada no site da OAB/SP e não é um preço fixo."]},
   {"q":"Como funciona o inventário extrajudicial?","a":["É feito por escritura em cartório quando todos os herdeiros estão de acordo, com advogado acompanhando. Desde a Resolução CNJ nº 571/2024, também é possível com herdeiro menor ou incapaz (com manifestação favorável do Ministério Público) e com testamento (com autorização judicial definitiva). Havendo desacordo, o inventário corre na Justiça."]},
   {"q":"Qual o prazo para abrir inventário?","a":["Em São Paulo, o prazo é de 60 dias a contar do falecimento. O atraso gera multa de 10% sobre o ITCMD, ou de 20% depois de 180 dias, por isso é importante iniciar dentro do prazo mesmo que a partilha leve mais tempo."]},
   {"q":"É possível fazer inventário sem ir ao cartório?","a":["No inventário extrajudicial é necessário lavrar a escritura em cartório, mas grande parte do trabalho (documentos, cálculos e negociação) é conduzida pelo advogado, com pouca exigência de deslocamento dos herdeiros."]},
@@ -1155,7 +1151,7 @@ PAGES["familia"] = {
   {"q":"União estável precisa de partilha ao terminar?","a":["Sim. A dissolução da união estável, como o divórcio, exige a partilha dos bens adquiridos durante a convivência, conforme o regime aplicável. Havendo acordo, pode ser feita em cartório; havendo conflito, na Justiça."]},
  ],
  "band_h2":"Resolva sua questão de família com discrição",
- "band_sub":"Conte sua situação pelo WhatsApp, com total sigilo. Explico, sem compromisso, o caminho mais tranquilo para o seu caso.",
+ "band_sub":"Conte sua situação pelo WhatsApp, com total sigilo. Explico o caminho mais tranquilo para o seu caso.",
  "contact_h2":"Fale com um advogado de família",
  "about_line":"Atuação em Direito de Família — divórcio, guarda, pensão, união estável e partilha — com discrição e atenção a quem vive um momento delicado.",
 }
@@ -1163,7 +1159,7 @@ PAGES["familia"] = {
 PAGES["imobiliario"] = {
  "slug":"imobiliario",
  "title":"Advogado Imobiliário SP | Usucapião e Regularização",
- "meta":"Usucapião, regularização de imóvel, despejo ou reintegração de posse? Advogado imobiliário em São Paulo. Fale agora pelo WhatsApp, sem compromisso.",
+ "meta":"Usucapião, regularização de imóvel, despejo ou reintegração de posse? Advogado imobiliário em São Paulo. Fale agora pelo WhatsApp.",
  "h1":"Advogado Imobiliário em São Paulo",
  "hero_sub":"Usucapião, regularização de imóvel, despejo, reintegração de posse ou problema com construtora? Analiso seu caso com clareza e você fala direto comigo pelo WhatsApp.",
  "hero_note":"Usucapião e regularização · Despejo e posse · Atendimento direto com o advogado",
@@ -1218,58 +1214,57 @@ PAGES["imobiliario"] = {
   {"q":"A construtora atrasou a entrega do imóvel, o que posso fazer?","a":["Após o prazo de tolerância (em geral 180 dias), o atraso é responsabilidade da construtora e pode gerar multa, indenização pelos prejuízos e até o distrato com devolução dos valores pagos. Guarde o contrato, os comprovantes e as comunicações para embasar o pedido."]},
  ],
  "band_h2":"Regularize ou recupere seu imóvel",
- "band_sub":"Conte sua situação pelo WhatsApp. Explico, sem compromisso, o caminho para regularizar a documentação ou recuperar a posse do imóvel.",
+ "band_sub":"Conte sua situação pelo WhatsApp. Explico o caminho para regularizar a documentação ou recuperar a posse do imóvel.",
  "contact_h2":"Fale com um advogado imobiliário",
  "about_line":"Atuação em Direito Imobiliário — usucapião, regularização, posse e despejo — com análise clara da documentação e do melhor caminho para cada caso.",
 }
 
 PAGES["empresarial"] = {
  "slug":"empresarial",
- "title":"Advogado Empresarial SP | Assessoria e Defesa de Empresas",
- "meta":"Advogado empresarial em São Paulo. Assessoria preventiva, societário, acordos de sócios, marcas e contratos comerciais. Fale agora pelo WhatsApp.",
+ "title":"Advogado Empresarial em São Paulo | Sócios e Contratos",
+ "meta":"Advogado empresarial em São Paulo para acordo de sócios, saída e exclusão de sócio, contratos, cobranças e marcas. Escritório em Perdizes.",
  "h1":"Advogado Empresarial em São Paulo",
- "hero_sub":"Assessoria societária, elaboração de contratos comerciais, proteção de patrimônio e defesa em litígios. Atendimento boutique sob medida para blindar e impulsionar a sua empresa.",
- "hero_note":"Assessoria societária e contratual · Blindagem de patrimônio · Atendimento boutique ágil",
+ "hero_sub":"Sócios, contratos, cobranças, marcas e processos. Assessoria para prevenir conflitos e defesa quando eles acontecem, com contato direto com o advogado.",
+ "hero_note":"Escritório em Perdizes · Pequenas e médias empresas · Atendimento em toda a cidade",
  "knows":["Direito Empresarial","Sociedades","Acordo de sócios","Holding familiar","Registro de marcas","Contratos comerciais","Defesa tributária"],
  "sit_eyebrow":"Como apoiar seu negócio",
  "sit_h2":"Serviços e soluções empresariais",
- "sit_sub":"Veja se a sua demanda corporativa aparece abaixo — estruturamos defesas e arranjos preventivos sob medida para blindar, organizar e acelerar sua empresa.",
+ "sit_sub":"Veja as demandas mais comuns de quem tem empresa em São Paulo.",
  "cards":[
-  {"t":"Societário e Holding","d":"Constituição de sociedades, acordos de sócios, planos de vesting e holdings familiares para fins de blindagem patrimonial e eficiência de impostos."},
-  {"t":"Contratos Empresariais","d":"Elaboração, análise e revisão de contratos de fornecedores, prestação de serviços, parcerias comerciais e locação não-residencial."},
-  {"t":"Registro de Marcas","d":"Proteção jurídica da sua marca no INPI contra cópias, plágios e notificações extrajudiciais. Registre e blinde o seu maior ativo comercial."},
-  {"t":"Compliance Trabalhista","d":"Auditoria trabalhista preventiva para eliminar brechas de processos de funcionários, acordos extrajudiciais e adequação jurídica de rotinas."},
-  {"t":"Planejamento Tributário","d":"Redução legal da carga de impostos, recuperação de créditos fiscais e defesas contra autuações administrativas e execuções fiscais."},
-  {"t":"Defesa em Litígios","d":"Atuação contenciosa especializada e estratégica em processos judiciais movidos por clientes, ex-sócios, fornecedores ou cobranças indevidas."},
+  {"t": "Sócios e holding", "d": "Contrato social, acordo de sócios, entrada e saída de sócio e organização do patrimônio da família."},
+  {"t": "Contratos", "d": "Elaboração e revisão de contratos com fornecedores, clientes, parceiros e de locação comercial."},
+  {"t": "Cobrança de clientes", "d": "Notificação, acordo, protesto, execução e ação de cobrança contra quem não pagou."},
+  {"t": "Marcas", "d": "Pedido de registro no INPI, resposta a oposição e uso indevido da marca."},
+  {"t": "Trabalhista da empresa", "d": "Revisão de contratos e rotinas, prevenção de passivo e defesa em reclamações."},
+  {"t": "Tributário e processos", "d": "Defesa em execução fiscal, protesto de dívida ativa e ações judiciais da empresa."},
  ],
  "prose":[
-  {"h2":"A importância vital do Acordo de Sócios (Quotas/Ações)",
-   "p":["Em qualquer sociedade (Limitada ou Anônima), o Contrato Social padrão de Junta Comercial é extremamente insuficiente para prever desentendimentos e conflitos futuros. O <strong>Acordo de Sócios</strong> é o contrato de gaveta ideal para estabelecer as regras privadas de tomada de decisão, dissolução de impasse, direito de preferência e critérios de saída de um sócio (valuation).",
-        "Ele funciona como um 'seguro contra brigas', impedindo que problemas pessoais paralisem a operação, travem as contas bancárias do negócio ou levem a empresa à dissolução forçada."]},
-  {"h2":"Blindagem Patrimonial e Sucessão com Holding Familiar",
-   "p":["A constituição de uma <strong>holding familiar ou patrimonial</strong> é o mecanismo corporativo mais sólido para blindar os bens imóveis e o patrimônio pessoal dos sócios contra riscos operacionais e trabalhistas da empresa principal.",
-        "Além disso, ela organiza a sucessão dos bens em vida (planejamento sucessório), eliminando por completo a necessidade, os custos astronômicos e a lentidão de um inventário judicial tradicional para os herdeiros, garantindo que o negócio continue operando normalmente."]},
-  {"h2":"Por que registrar sua Marca no INPI é um ato urgente",
-   "p":["Utilizar uma marca sem ter o seu registro oficial no INPI (Instituto Nacional da Propriedade Industrial) expõe a empresa a um risco existencial gravíssimo. Qualquer concorrente pode registrar o mesmo nome antes de você e te enviar uma notificação judicial exigindo a <strong>mudança imediata de nome fantasia, logomarcas, fachadas, redes sociais e domínios de site da noite para o dia</strong>, sob pena de pesadas multas diárias.",
-        "O registro da marca é a única ferramenta jurídica que garante a propriedade e o uso exclusivo do seu nome comercial em todo o território nacional."]},
+  {"h2": "Quando a empresa precisa de um advogado", "id": "quando", "p": ["O <strong>advogado empresarial</strong> atua antes do problema, ao organizar contratos e regras entre sócios, e depois dele, na negociação ou no processo. Vale procurar orientação quando:"], "ul": ["um sócio vai entrar, sair ou deixou de cumprir sua parte;", "um contrato importante vai ser assinado ou foi descumprido;", "clientes devem à empresa e a cobrança não anda;", "chegou uma notificação, citação, protesto ou execução;", "outra empresa usa um nome parecido com o seu."]},
+  {"h2": "Sócio quer sair ou precisa ser excluído", "id": "socios", "p": ["É uma das dúvidas mais comuns nas sociedades limitadas. A lei separa as situações:"], "table": {"head": ["Situação", "Regra geral", "Lei"], "rows": [["Sair de sociedade por prazo indeterminado", "Avisar os sócios com 60 dias de antecedência", "Código Civil, art. 1.029"], ["Discordar de mudança no contrato", "Sair em até 30 dias depois da reunião", "Art. 1.077"], ["Excluir por ato muito grave, sem ação judicial", "Maioria do capital, previsão no contrato e direito de defesa", "Art. 1.085"], ["Excluir por falta grave, na Justiça", "Iniciativa da maioria dos demais sócios", "Art. 1.030"], ["Pagar a parte de quem saiu", "Balanço especial e 90 dias, salvo regra do contrato", "Art. 1.031"]]}, "after": ["Quem sai ainda pode responder por obrigações anteriores por até 2 anos depois do registro da saída (art. 1.032). Por isso, registrar a alteração logo é importante."]},
+  {"h2": "Contrato social e acordo de sócios", "id": "acordo", "p": ["O <strong>contrato social</strong> é público e, nas empresas em geral, registrado na Junta Comercial (sociedades simples usam cartório próprio). O <strong>acordo de sócios</strong> complementa: define votação, impasse, venda de quotas, saída, falecimento e forma de calcular o valor da empresa. Ele reduz a chance de conflito, mas precisa combinar com o contrato social para funcionar."]},
+  {"h2": "Holding familiar: o que ela faz e o que não faz", "id": "holding", "p": ["A <strong>holding familiar</strong> reúne bens e participações em uma empresa e pode facilitar a administração e a sucessão. Ela <strong>não torna o patrimônio intocável</strong>: em caso de abuso ou confusão entre bens da empresa e dos sócios, o juiz pode alcançar os bens pessoais (Código Civil, art. 50).", "O inventário também pode continuar necessário, conforme o que ficar em nome da pessoa. Antes de criar a holding, compare custos, impostos e objetivos."]},
+  {"h2": "Marca: por que registrar", "id": "marcas", "p": ["Ter o nome na Junta Comercial não é ter a marca. A propriedade nasce do <strong>registro no INPI</strong>, que dá uso exclusivo no país para o ramo registrado (Lei nº 9.279/1996, art. 129) por <strong>10 anos, renováveis</strong> (art. 133). Quem já usava no Brasil, de boa-fé, marca igual ou parecida para o mesmo tipo de produto ou serviço, havia pelo menos 6 meses antes do pedido de outro, pode ter preferência, mas precisa provar."]},
+  {"h2": "Processos de empresas em São Paulo", "id": "foro", "p": ["A Capital tem <strong>varas empresariais</strong> próprias para conflitos entre sócios, marcas e concorrência desleal. Cobranças e contratos comuns, em regra, vão para as varas cíveis. MEI, micro e pequenas empresas podem também usar o <strong>Juizado Especial</strong> em causas de até 40 salários mínimos (Lei nº 9.099/1995, art. 8º, § 1º)."]},
+  {"h2": "Como são os honorários", "id": "quanto-custa", "p": ["Podem ser combinados por serviço, por processo ou por mês, conforme a demanda da empresa. A OAB/SP publica uma <a href=\"https://www.oabsp.org.br/upload/365277433.pdf\" rel=\"noopener\" target=\"_blank\">Tabela de Honorários da OAB/SP 2026</a> como referência. As condições são definidas por escrito, antes do início."]},
  ],
  "steps_h2":"Como funciona o atendimento corporativo",
  "steps":[
-  {"t":"Diagnóstico inicial","d":"Entendemos a operação, o setor e as principais dores ou riscos da sua empresa pelo WhatsApp, de forma direta e sem burocracia."},
-  {"t":"Análise documental","d":"Revisamos o contrato social atual, os principais contratos vigentes e processos ativos para identificar gargalos e propor blindagem."},
-  {"t":"Execução e Implementação","d":"Redigimos as minutas sob medida, reestruturamos as defesas ou registramos a sua marca para que você possa focar no crescimento do negócio."},
+  {"t": "Você conta o que houve", "d": "Pelo WhatsApp ou em reunião, entendo a empresa, o problema e a urgência."},
+  {"t": "Analiso os documentos", "d": "Leio contrato social, contratos e processos e aponto riscos e caminhos."},
+  {"t": "Executo o combinado", "d": "Preparo os documentos, negocio ou atuo no processo e informo cada etapa."},
  ],
  "faq_h2":"Perguntas frequentes sobre direito empresarial",
  "faqs":[
-  {"q":"O que é e para que serve uma Holding Familiar?","a":["É uma empresa constituída com o objetivo de administrar e centralizar o patrimônio de uma família (imóveis, participações societárias, ativos). Ela serve para proteger legalmente os bens familiares contra riscos operacionais das empresas de mercado, planejar a herança em vida sem necessidade de inventário futuro e economizar impostos na locação e venda de bens."]},
-  {"q":"Por que o Contrato Social padrão de internet é perigoso?","a":["Porque ele é genérico e não prevê conflitos reais. Ele não diz o que acontece se um sócio falecer (se os herdeiros assumem ou são pagos), como calcular o valor da empresa para pagar quem sai, ou quem tem a palavra final em impasses. Qualquer briga em um contrato genérico pode parar a operação da empresa na Justiça."]},
-  {"q":"O que acontece se eu não registrar minha marca no INPI?","a":["Você corre o risco de ser notificado a qualquer momento por outra empresa que registrou a marca primeiro, sendo obrigado a remover seu site do ar, mudar de redes sociais, descartar embalagens e mudar de nome fantasia da noite para o dia, além de poder sofrer ação de perdas e danos pelo uso indevido da marca alheia."]},
-  {"q":"Como o escritório pode ajudar na redução de processos trabalhistas?","a":["Através de um compliance e auditoria trabalhista preventiva. Analisamos os contratos de trabalho, prestadores de serviços (PJ), horas extras e formas de remuneração para identificar e estancar brechas legais que geram processos judiciais, reduzindo drasticamente o passivo trabalhista da empresa."]},
+  {"q": "O que faz um advogado empresarial?", "a": ["Cuida das questões jurídicas da empresa: sócios, contratos, cobranças, marcas, tributos e processos, tanto na prevenção quanto na defesa."]},
+  {"q": "Quero sair da sociedade e meu sócio não deixa. O que fazer?", "a": ["Na sociedade por prazo indeterminado, o sócio pode sair avisando os demais com 60 dias de antecedência (Código Civil, art. 1.029). Se não houver acordo sobre o registro ou o valor da parte, o caso pode ir à Justiça."]},
+  {"q": "Posso sair de uma empresa com dívidas?", "a": ["Pode, mas a saída não apaga as obrigações anteriores. Em regra, o ex-sócio pode responder por elas por até 2 anos depois do registro da saída, e dívidas trabalhistas e tributárias têm regras próprias."]},
+  {"q": "Acordo de sócios precisa ser registrado?", "a": ["Ele vale entre os sócios mesmo sem registro. O registro ou arquivamento pode ser importante para que terceiros e a própria empresa sejam obrigados a respeitá-lo, conforme o caso."]},
+  {"q": "Holding familiar evita inventário?", "a": ["Pode reduzir o que precisa ser inventariado, se as quotas forem transferidas em vida de forma correta. Não elimina o inventário em todos os casos nem os impostos da transferência."]},
  ],
- "band_h2":"Blinde e estruture o seu negócio hoje",
- "band_sub":"Agende um diagnóstico inicial preventivo e sem compromisso pelo WhatsApp. Analiso a estrutura e contratos da sua empresa para mitigar riscos comerciais.",
- "contact_h2":"Fale com o advogado especialista",
- "about_line":"Atuação em Direito Empresarial — acordo de sócios, holdings patrimoniais, blindagem de bens, contratos comerciais, marcas (INPI) e assessoria preventiva boutique.",
+ "band_h2":"Fale sobre a sua empresa",
+ "band_sub":"Conte a situação pelo WhatsApp. Explico quais documentos são necessários e os caminhos possíveis.",
+ "contact_h2":"Fale com um advogado empresarial",
+ "about_line":"Atuação em Direito Empresarial: sócios, contratos, cobranças, marcas e assessoria preventiva para empresas.",
 }
 
 
